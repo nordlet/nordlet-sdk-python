@@ -1103,7 +1103,7 @@ class RawSalesClient:
         self, *, id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[InvoicesPeppolXmlSalesResponse]:
         """
-        Render an issued invoice or credit note as a Peppol BIS Billing 3.0 UBL file, returned base64-encoded with the sender and receiver participant identifiers, without sending it; `sales/invoices/peppol-send` sends the same file. Answers 422 for a draft, a proforma or an advance invoice.
+        Render an issued invoice or credit note as a Peppol BIS Billing 3.0 UBL file, returned base64-encoded with its SHA-256 (`sha256`) and the sender and receiver participant identifiers, without sending it; `sales/invoices/peppol-send` sends the same file. The seller details are those stored on the invoice when it was issued; the customer details are read from the partner when the file is built. Answers 422 for a draft, a proforma or an advance invoice.
 
         Parameters
         ----------
@@ -1259,14 +1259,21 @@ class RawSalesClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def invoices_peppol_send(
-        self, *, id: str, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        id: str,
+        expected_sha256: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[InvoicesPeppolSendSalesResponse]:
         """
-        Send an issued invoice or credit note to the customer over Peppol through the company's own access point (declarations/configs/update (system peppol); Nordlet supports Recommand, Storecove and e-invoice.be). Without one the call is refused with 422 and the document can only be downloaded with `sales/invoices/peppol-xml`. `status` is `pending` until the receiving access point confirms, then `delivered`; `failed` and `rejected` come with `detail`, and the invoice can then be sent again. Later changes arrive through the access point's webhook and are announced as `sale_invoice.peppol_delivered`, `sale_invoice.peppol_rejected` and `sale_invoice.peppol_failed`.
+        Send an issued invoice or credit note to the customer over Peppol through the company's own access point (declarations/configs/update (system peppol); Nordlet supports Recommand, Storecove and e-invoice.be). Without one the call is refused with 422 and the document can only be downloaded with `sales/invoices/peppol-xml`. `status` is `pending` until the receiving access point confirms, then `delivered`; `failed` and `rejected` come with `detail`, and the invoice can then be sent again. Later changes arrive through the access point's webhook and are announced as `sale_invoice.peppol_delivered`, `sale_invoice.peppol_rejected` and `sale_invoice.peppol_failed`. With `expectedSha256`, the file is sent only when the file built for sending has that SHA-256; otherwise the call answers 409 and nothing is sent.
 
         Parameters
         ----------
         id : str
+
+        expected_sha256 : typing.Optional[str]
+            The `sha256` that `sales/invoices/peppol-xml` returned for the approved file, as 64 hexadecimal characters
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1281,6 +1288,7 @@ class RawSalesClient:
             method="POST",
             json={
                 "id": id,
+                "expectedSha256": expected_sha256,
             },
             headers={
                 "content-type": "application/json",
@@ -11005,7 +11013,7 @@ class AsyncRawSalesClient:
         self, *, id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[InvoicesPeppolXmlSalesResponse]:
         """
-        Render an issued invoice or credit note as a Peppol BIS Billing 3.0 UBL file, returned base64-encoded with the sender and receiver participant identifiers, without sending it; `sales/invoices/peppol-send` sends the same file. Answers 422 for a draft, a proforma or an advance invoice.
+        Render an issued invoice or credit note as a Peppol BIS Billing 3.0 UBL file, returned base64-encoded with its SHA-256 (`sha256`) and the sender and receiver participant identifiers, without sending it; `sales/invoices/peppol-send` sends the same file. The seller details are those stored on the invoice when it was issued; the customer details are read from the partner when the file is built. Answers 422 for a draft, a proforma or an advance invoice.
 
         Parameters
         ----------
@@ -11161,14 +11169,21 @@ class AsyncRawSalesClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def invoices_peppol_send(
-        self, *, id: str, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        id: str,
+        expected_sha256: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[InvoicesPeppolSendSalesResponse]:
         """
-        Send an issued invoice or credit note to the customer over Peppol through the company's own access point (declarations/configs/update (system peppol); Nordlet supports Recommand, Storecove and e-invoice.be). Without one the call is refused with 422 and the document can only be downloaded with `sales/invoices/peppol-xml`. `status` is `pending` until the receiving access point confirms, then `delivered`; `failed` and `rejected` come with `detail`, and the invoice can then be sent again. Later changes arrive through the access point's webhook and are announced as `sale_invoice.peppol_delivered`, `sale_invoice.peppol_rejected` and `sale_invoice.peppol_failed`.
+        Send an issued invoice or credit note to the customer over Peppol through the company's own access point (declarations/configs/update (system peppol); Nordlet supports Recommand, Storecove and e-invoice.be). Without one the call is refused with 422 and the document can only be downloaded with `sales/invoices/peppol-xml`. `status` is `pending` until the receiving access point confirms, then `delivered`; `failed` and `rejected` come with `detail`, and the invoice can then be sent again. Later changes arrive through the access point's webhook and are announced as `sale_invoice.peppol_delivered`, `sale_invoice.peppol_rejected` and `sale_invoice.peppol_failed`. With `expectedSha256`, the file is sent only when the file built for sending has that SHA-256; otherwise the call answers 409 and nothing is sent.
 
         Parameters
         ----------
         id : str
+
+        expected_sha256 : typing.Optional[str]
+            The `sha256` that `sales/invoices/peppol-xml` returned for the approved file, as 64 hexadecimal characters
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -11183,6 +11198,7 @@ class AsyncRawSalesClient:
             method="POST",
             json={
                 "id": id,
+                "expectedSha256": expected_sha256,
             },
             headers={
                 "content-type": "application/json",

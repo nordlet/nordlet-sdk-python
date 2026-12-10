@@ -14,6 +14,7 @@ class InvoicesPeppolXmlSalesResponse(UniversalBaseModel):
         str, FieldMetadata(alias="contentType"), pydantic.Field(alias="contentType")
     ]
     data: str
+    sha256: str
     sender_id: typing_extensions.Annotated[str, FieldMetadata(alias="senderId"), pydantic.Field(alias="senderId")]
     receiver_id: typing_extensions.Annotated[str, FieldMetadata(alias="receiverId"), pydantic.Field(alias="receiverId")]
 
