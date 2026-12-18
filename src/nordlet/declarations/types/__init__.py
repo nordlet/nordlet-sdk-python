@@ -1166,6 +1166,8 @@ if typing.TYPE_CHECKING:
     from .pl_ksef_received_fetch_declarations_response import PlKsefReceivedFetchDeclarationsResponse
     from .pl_ksef_received_list_declarations_response import PlKsefReceivedListDeclarationsResponse
     from .pl_ksef_received_list_declarations_response_rows_item import PlKsefReceivedListDeclarationsResponseRowsItem
+    from .pl_ksef_received_sync_declarations_response import PlKsefReceivedSyncDeclarationsResponse
+    from .pl_ksef_received_sync_declarations_response_state import PlKsefReceivedSyncDeclarationsResponseState
     from .pl_pit11generate_declarations_response import PlPit11GenerateDeclarationsResponse
     from .pl_pit11generate_declarations_response_persons_item import PlPit11GenerateDeclarationsResponsePersonsItem
     from .pl_vat_ue_generate_declarations_response import PlVatUeGenerateDeclarationsResponse
@@ -1987,6 +1989,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PlKsefReceivedFetchDeclarationsResponse": ".pl_ksef_received_fetch_declarations_response",
     "PlKsefReceivedListDeclarationsResponse": ".pl_ksef_received_list_declarations_response",
     "PlKsefReceivedListDeclarationsResponseRowsItem": ".pl_ksef_received_list_declarations_response_rows_item",
+    "PlKsefReceivedSyncDeclarationsResponse": ".pl_ksef_received_sync_declarations_response",
+    "PlKsefReceivedSyncDeclarationsResponseState": ".pl_ksef_received_sync_declarations_response_state",
     "PlPit11GenerateDeclarationsResponse": ".pl_pit11generate_declarations_response",
     "PlPit11GenerateDeclarationsResponsePersonsItem": ".pl_pit11generate_declarations_response_persons_item",
     "PlVatUeGenerateDeclarationsResponse": ".pl_vat_ue_generate_declarations_response",
@@ -2746,6 +2750,8 @@ __all__ = [
     "PlKsefReceivedFetchDeclarationsResponse",
     "PlKsefReceivedListDeclarationsResponse",
     "PlKsefReceivedListDeclarationsResponseRowsItem",
+    "PlKsefReceivedSyncDeclarationsResponse",
+    "PlKsefReceivedSyncDeclarationsResponseState",
     "PlPit11GenerateDeclarationsResponse",
     "PlPit11GenerateDeclarationsResponsePersonsItem",
     "PlVatUeGenerateDeclarationsResponse",

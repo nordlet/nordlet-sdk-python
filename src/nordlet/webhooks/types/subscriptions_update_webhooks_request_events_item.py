@@ -6,6 +6,7 @@ SubscriptionsUpdateWebhooksRequestEventsItem = typing.Union[
     typing.Literal[
         "agreement.invoice_generated",
         "bank_feed.synced",
+        "document_capture.ksef_received",
         "document_capture.peppol_received",
         "filing.failed",
         "filing.rejected",
@@ -34,6 +35,9 @@ SubscriptionsUpdateWebhooksRequestEventsItem = typing.Union[
         "report.failed",
         "revenue_recognition.modified",
         "revenue_recognition.posted",
+        "sale_invoice.einvoice_accepted",
+        "sale_invoice.einvoice_failed",
+        "sale_invoice.einvoice_rejected",
         "sale_invoice.einvoice_sent",
         "sale_invoice.issued",
         "sale_invoice.paid",

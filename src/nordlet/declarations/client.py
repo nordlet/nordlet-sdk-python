@@ -207,6 +207,7 @@ from .types.pl_jpk_v7m_generate_declarations_response import PlJpkV7MGenerateDec
 from .types.pl_ksef_receipt_declarations_response import PlKsefReceiptDeclarationsResponse
 from .types.pl_ksef_received_fetch_declarations_response import PlKsefReceivedFetchDeclarationsResponse
 from .types.pl_ksef_received_list_declarations_response import PlKsefReceivedListDeclarationsResponse
+from .types.pl_ksef_received_sync_declarations_response import PlKsefReceivedSyncDeclarationsResponse
 from .types.pl_pit11generate_declarations_response import PlPit11GenerateDeclarationsResponse
 from .types.pl_vat_ue_generate_declarations_response import PlVatUeGenerateDeclarationsResponse
 from .types.pl_zus_dra_compute_declarations_response import PlZusDraComputeDeclarationsResponse
@@ -1418,7 +1419,7 @@ class DeclarationsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PlJpkV7MGenerateDeclarationsResponse:
         """
-        Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; rows are marked BFK until a KSeF integration supplies invoice numbers. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
+        Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; a row carries the KSeF number stored on its invoice (NrKSeF) and is marked BFK when the invoice has none. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
 
         Parameters
         ----------
@@ -1638,6 +1639,36 @@ class DeclarationsClient:
         _response = self._raw_client.pl_ksef_received_fetch(
             ksef_number=ksef_number, purchase_invoice_id=purchase_invoice_id, request_options=request_options
         )
+        return _response.data
+
+    def pl_ksef_received_sync(
+        self, *, from_: typing.Optional[dt.datetime] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> PlKsefReceivedSyncDeclarationsResponse:
+        """
+        Run one step of the download of the invoices KSeF holds for this company as the buyer: a finished export package is read and each invoice in it is stored as a capture (`capture/documents/list`, provider `ksef`) with its draft and the matched supplier, or its KSeF number is written onto the registered purchase invoice of the same supplier and document number; then the next export is started from where the last one ended. `state` is `started` or `pending` while KSeF builds the package (call again later) and `done` when a package was read. The same step runs on a schedule for every company whose KSeF settings use the direct transport. The first run starts at the moment it runs; `from` starts the download at an earlier moment, at most 100 days back. Emits `document_capture.ksef_received` for each stored invoice. Answers 422 when KSeF is not set up with the direct transport.
+
+        Parameters
+        ----------
+        from_ : typing.Optional[dt.datetime]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PlKsefReceivedSyncDeclarationsResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.declarations.pl_ksef_received_sync()
+        """
+        _response = self._raw_client.pl_ksef_received_sync(from_=from_, request_options=request_options)
         return _response.data
 
     def pl_ksef_receipt(
@@ -7735,7 +7766,7 @@ class AsyncDeclarationsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PlJpkV7MGenerateDeclarationsResponse:
         """
-        Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; rows are marked BFK until a KSeF integration supplies invoice numbers. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
+        Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; a row carries the KSeF number stored on its invoice (NrKSeF) and is marked BFK when the invoice has none. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
 
         Parameters
         ----------
@@ -7994,6 +8025,44 @@ class AsyncDeclarationsClient:
         _response = await self._raw_client.pl_ksef_received_fetch(
             ksef_number=ksef_number, purchase_invoice_id=purchase_invoice_id, request_options=request_options
         )
+        return _response.data
+
+    async def pl_ksef_received_sync(
+        self, *, from_: typing.Optional[dt.datetime] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> PlKsefReceivedSyncDeclarationsResponse:
+        """
+        Run one step of the download of the invoices KSeF holds for this company as the buyer: a finished export package is read and each invoice in it is stored as a capture (`capture/documents/list`, provider `ksef`) with its draft and the matched supplier, or its KSeF number is written onto the registered purchase invoice of the same supplier and document number; then the next export is started from where the last one ended. `state` is `started` or `pending` while KSeF builds the package (call again later) and `done` when a package was read. The same step runs on a schedule for every company whose KSeF settings use the direct transport. The first run starts at the moment it runs; `from` starts the download at an earlier moment, at most 100 days back. Emits `document_capture.ksef_received` for each stored invoice. Answers 422 when KSeF is not set up with the direct transport.
+
+        Parameters
+        ----------
+        from_ : typing.Optional[dt.datetime]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PlKsefReceivedSyncDeclarationsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.declarations.pl_ksef_received_sync()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.pl_ksef_received_sync(from_=from_, request_options=request_options)
         return _response.data
 
     async def pl_ksef_receipt(

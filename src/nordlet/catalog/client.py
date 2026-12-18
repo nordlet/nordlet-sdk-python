@@ -108,6 +108,7 @@ class CatalogClient:
         is_free_price: typing.Optional[bool] = OMIT,
         external_id: typing.Optional[str] = OMIT,
         is_returnable: typing.Optional[bool] = OMIT,
+        pl_annex15: typing.Optional[bool] = OMIT,
         comment_required: typing.Optional[bool] = OMIT,
         price_from: typing.Optional[dt.date] = OMIT,
         price_to: typing.Optional[dt.date] = OMIT,
@@ -199,6 +200,9 @@ class CatalogClient:
 
         is_returnable : typing.Optional[bool]
 
+        pl_annex15 : typing.Optional[bool]
+            True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+
         comment_required : typing.Optional[bool]
 
         price_from : typing.Optional[dt.date]
@@ -284,6 +288,7 @@ class CatalogClient:
             is_free_price=is_free_price,
             external_id=external_id,
             is_returnable=is_returnable,
+            pl_annex15=pl_annex15,
             comment_required=comment_required,
             price_from=price_from,
             price_to=price_to,
@@ -373,6 +378,7 @@ class CatalogClient:
         is_free_price: typing.Optional[bool] = OMIT,
         external_id: typing.Optional[str] = OMIT,
         is_returnable: typing.Optional[bool] = OMIT,
+        pl_annex15: typing.Optional[bool] = OMIT,
         comment_required: typing.Optional[bool] = OMIT,
         price_from: typing.Optional[dt.date] = OMIT,
         price_to: typing.Optional[dt.date] = OMIT,
@@ -466,6 +472,9 @@ class CatalogClient:
 
         is_returnable : typing.Optional[bool]
 
+        pl_annex15 : typing.Optional[bool]
+            True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+
         comment_required : typing.Optional[bool]
 
         price_from : typing.Optional[dt.date]
@@ -552,6 +561,7 @@ class CatalogClient:
             is_free_price=is_free_price,
             external_id=external_id,
             is_returnable=is_returnable,
+            pl_annex15=pl_annex15,
             comment_required=comment_required,
             price_from=price_from,
             price_to=price_to,
@@ -1795,6 +1805,7 @@ class AsyncCatalogClient:
         is_free_price: typing.Optional[bool] = OMIT,
         external_id: typing.Optional[str] = OMIT,
         is_returnable: typing.Optional[bool] = OMIT,
+        pl_annex15: typing.Optional[bool] = OMIT,
         comment_required: typing.Optional[bool] = OMIT,
         price_from: typing.Optional[dt.date] = OMIT,
         price_to: typing.Optional[dt.date] = OMIT,
@@ -1885,6 +1896,9 @@ class AsyncCatalogClient:
         external_id : typing.Optional[str]
 
         is_returnable : typing.Optional[bool]
+
+        pl_annex15 : typing.Optional[bool]
+            True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
 
         comment_required : typing.Optional[bool]
 
@@ -1979,6 +1993,7 @@ class AsyncCatalogClient:
             is_free_price=is_free_price,
             external_id=external_id,
             is_returnable=is_returnable,
+            pl_annex15=pl_annex15,
             comment_required=comment_required,
             price_from=price_from,
             price_to=price_to,
@@ -2078,6 +2093,7 @@ class AsyncCatalogClient:
         is_free_price: typing.Optional[bool] = OMIT,
         external_id: typing.Optional[str] = OMIT,
         is_returnable: typing.Optional[bool] = OMIT,
+        pl_annex15: typing.Optional[bool] = OMIT,
         comment_required: typing.Optional[bool] = OMIT,
         price_from: typing.Optional[dt.date] = OMIT,
         price_to: typing.Optional[dt.date] = OMIT,
@@ -2170,6 +2186,9 @@ class AsyncCatalogClient:
         external_id : typing.Optional[str]
 
         is_returnable : typing.Optional[bool]
+
+        pl_annex15 : typing.Optional[bool]
+            True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
 
         comment_required : typing.Optional[bool]
 
@@ -2265,6 +2284,7 @@ class AsyncCatalogClient:
             is_free_price=is_free_price,
             external_id=external_id,
             is_returnable=is_returnable,
+            pl_annex15=pl_annex15,
             comment_required=comment_required,
             price_from=price_from,
             price_to=price_to,

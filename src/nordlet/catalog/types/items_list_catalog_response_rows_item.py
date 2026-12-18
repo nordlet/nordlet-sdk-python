@@ -104,6 +104,7 @@ class ItemsListCatalogResponseRowsItem(UniversalBaseModel):
     is_returnable: typing_extensions.Annotated[
         bool, FieldMetadata(alias="isReturnable"), pydantic.Field(alias="isReturnable")
     ]
+    pl_annex15: typing_extensions.Annotated[bool, FieldMetadata(alias="plAnnex15"), pydantic.Field(alias="plAnnex15")]
     comment_required: typing_extensions.Annotated[
         bool, FieldMetadata(alias="commentRequired"), pydantic.Field(alias="commentRequired")
     ]

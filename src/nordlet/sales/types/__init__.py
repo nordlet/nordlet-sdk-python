@@ -84,6 +84,10 @@ if typing.TYPE_CHECKING:
     from .invoice_templates_update_sales_response_lines_item import InvoiceTemplatesUpdateSalesResponseLinesItem
     from .invoice_templates_update_sales_response_supply_type import InvoiceTemplatesUpdateSalesResponseSupplyType
     from .invoices_apply_advance_sales_response import InvoicesApplyAdvanceSalesResponse
+    from .invoices_apply_advance_sales_response_advance_order import InvoicesApplyAdvanceSalesResponseAdvanceOrder
+    from .invoices_apply_advance_sales_response_advance_order_lines_item import (
+        InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem,
+    )
     from .invoices_apply_advance_sales_response_delivery_address import InvoicesApplyAdvanceSalesResponseDeliveryAddress
     from .invoices_apply_advance_sales_response_lines_item import InvoicesApplyAdvanceSalesResponseLinesItem
     from .invoices_apply_advance_sales_response_lines_item_recognition_method import (
@@ -118,6 +122,8 @@ if typing.TYPE_CHECKING:
     from .invoices_card_payments_connect_sales_response import InvoicesCardPaymentsConnectSalesResponse
     from .invoices_card_payments_disconnect_sales_response import InvoicesCardPaymentsDisconnectSalesResponse
     from .invoices_card_payments_get_sales_response import InvoicesCardPaymentsGetSalesResponse
+    from .invoices_create_sales_request_advance_order import InvoicesCreateSalesRequestAdvanceOrder
+    from .invoices_create_sales_request_advance_order_lines_item import InvoicesCreateSalesRequestAdvanceOrderLinesItem
     from .invoices_create_sales_request_delivery_address import InvoicesCreateSalesRequestDeliveryAddress
     from .invoices_create_sales_request_lines_item import InvoicesCreateSalesRequestLinesItem
     from .invoices_create_sales_request_lines_item_quantity import InvoicesCreateSalesRequestLinesItemQuantity
@@ -132,6 +138,10 @@ if typing.TYPE_CHECKING:
     from .invoices_create_sales_request_type import InvoicesCreateSalesRequestType
     from .invoices_create_sales_request_vat_scheme import InvoicesCreateSalesRequestVatScheme
     from .invoices_create_sales_response import InvoicesCreateSalesResponse
+    from .invoices_create_sales_response_advance_order import InvoicesCreateSalesResponseAdvanceOrder
+    from .invoices_create_sales_response_advance_order_lines_item import (
+        InvoicesCreateSalesResponseAdvanceOrderLinesItem,
+    )
     from .invoices_create_sales_response_delivery_address import InvoicesCreateSalesResponseDeliveryAddress
     from .invoices_create_sales_response_lines_item import InvoicesCreateSalesResponseLinesItem
     from .invoices_create_sales_response_lines_item_recognition_method import (
@@ -161,6 +171,8 @@ if typing.TYPE_CHECKING:
     from .invoices_einvoice_status_sales_response_transport import InvoicesEinvoiceStatusSalesResponseTransport
     from .invoices_einvoice_xml_sales_response import InvoicesEinvoiceXmlSalesResponse
     from .invoices_get_sales_response import InvoicesGetSalesResponse
+    from .invoices_get_sales_response_advance_order import InvoicesGetSalesResponseAdvanceOrder
+    from .invoices_get_sales_response_advance_order_lines_item import InvoicesGetSalesResponseAdvanceOrderLinesItem
     from .invoices_get_sales_response_delivery_address import InvoicesGetSalesResponseDeliveryAddress
     from .invoices_get_sales_response_lines_item import InvoicesGetSalesResponseLinesItem
     from .invoices_get_sales_response_lines_item_recognition_method import (
@@ -181,6 +193,8 @@ if typing.TYPE_CHECKING:
     from .invoices_get_sales_response_vat_evidence_vies import InvoicesGetSalesResponseVatEvidenceVies
     from .invoices_get_sales_response_vat_scheme import InvoicesGetSalesResponseVatScheme
     from .invoices_issue_sales_response import InvoicesIssueSalesResponse
+    from .invoices_issue_sales_response_advance_order import InvoicesIssueSalesResponseAdvanceOrder
+    from .invoices_issue_sales_response_advance_order_lines_item import InvoicesIssueSalesResponseAdvanceOrderLinesItem
     from .invoices_issue_sales_response_delivery_address import InvoicesIssueSalesResponseDeliveryAddress
     from .invoices_issue_sales_response_lines_item import InvoicesIssueSalesResponseLinesItem
     from .invoices_issue_sales_response_lines_item_recognition_method import (
@@ -211,6 +225,10 @@ if typing.TYPE_CHECKING:
     from .invoices_list_sales_request_sort_item_dir import InvoicesListSalesRequestSortItemDir
     from .invoices_list_sales_response import InvoicesListSalesResponse
     from .invoices_list_sales_response_rows_item import InvoicesListSalesResponseRowsItem
+    from .invoices_list_sales_response_rows_item_advance_order import InvoicesListSalesResponseRowsItemAdvanceOrder
+    from .invoices_list_sales_response_rows_item_advance_order_lines_item import (
+        InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem,
+    )
     from .invoices_list_sales_response_rows_item_delivery_address import (
         InvoicesListSalesResponseRowsItemDeliveryAddress,
     )
@@ -219,6 +237,8 @@ if typing.TYPE_CHECKING:
     from .invoices_list_sales_response_rows_item_type import InvoicesListSalesResponseRowsItemType
     from .invoices_list_sales_response_rows_item_vat_scheme import InvoicesListSalesResponseRowsItemVatScheme
     from .invoices_lock_sales_response import InvoicesLockSalesResponse
+    from .invoices_lock_sales_response_advance_order import InvoicesLockSalesResponseAdvanceOrder
+    from .invoices_lock_sales_response_advance_order_lines_item import InvoicesLockSalesResponseAdvanceOrderLinesItem
     from .invoices_lock_sales_response_delivery_address import InvoicesLockSalesResponseDeliveryAddress
     from .invoices_lock_sales_response_lines_item import InvoicesLockSalesResponseLinesItem
     from .invoices_lock_sales_response_lines_item_recognition_method import (
@@ -250,6 +270,10 @@ if typing.TYPE_CHECKING:
     from .invoices_peppol_status_sales_response_status import InvoicesPeppolStatusSalesResponseStatus
     from .invoices_peppol_xml_sales_response import InvoicesPeppolXmlSalesResponse
     from .invoices_reverse_sales_response import InvoicesReverseSalesResponse
+    from .invoices_reverse_sales_response_advance_order import InvoicesReverseSalesResponseAdvanceOrder
+    from .invoices_reverse_sales_response_advance_order_lines_item import (
+        InvoicesReverseSalesResponseAdvanceOrderLinesItem,
+    )
     from .invoices_reverse_sales_response_delivery_address import InvoicesReverseSalesResponseDeliveryAddress
     from .invoices_reverse_sales_response_lines_item import InvoicesReverseSalesResponseLinesItem
     from .invoices_reverse_sales_response_lines_item_recognition_method import (
@@ -276,6 +300,10 @@ if typing.TYPE_CHECKING:
     from .invoices_send_sales_request_locale import InvoicesSendSalesRequestLocale
     from .invoices_send_sales_response import InvoicesSendSalesResponse
     from .invoices_unlock_sales_response import InvoicesUnlockSalesResponse
+    from .invoices_unlock_sales_response_advance_order import InvoicesUnlockSalesResponseAdvanceOrder
+    from .invoices_unlock_sales_response_advance_order_lines_item import (
+        InvoicesUnlockSalesResponseAdvanceOrderLinesItem,
+    )
     from .invoices_unlock_sales_response_delivery_address import InvoicesUnlockSalesResponseDeliveryAddress
     from .invoices_unlock_sales_response_lines_item import InvoicesUnlockSalesResponseLinesItem
     from .invoices_unlock_sales_response_lines_item_recognition_method import (
@@ -295,6 +323,8 @@ if typing.TYPE_CHECKING:
     from .invoices_unlock_sales_response_vat_evidence_scheme import InvoicesUnlockSalesResponseVatEvidenceScheme
     from .invoices_unlock_sales_response_vat_evidence_vies import InvoicesUnlockSalesResponseVatEvidenceVies
     from .invoices_unlock_sales_response_vat_scheme import InvoicesUnlockSalesResponseVatScheme
+    from .invoices_update_sales_request_advance_order import InvoicesUpdateSalesRequestAdvanceOrder
+    from .invoices_update_sales_request_advance_order_lines_item import InvoicesUpdateSalesRequestAdvanceOrderLinesItem
     from .invoices_update_sales_request_delivery_address import InvoicesUpdateSalesRequestDeliveryAddress
     from .invoices_update_sales_request_lines_item import InvoicesUpdateSalesRequestLinesItem
     from .invoices_update_sales_request_lines_item_quantity import InvoicesUpdateSalesRequestLinesItemQuantity
@@ -308,6 +338,10 @@ if typing.TYPE_CHECKING:
     from .invoices_update_sales_request_locale import InvoicesUpdateSalesRequestLocale
     from .invoices_update_sales_request_vat_scheme import InvoicesUpdateSalesRequestVatScheme
     from .invoices_update_sales_response import InvoicesUpdateSalesResponse
+    from .invoices_update_sales_response_advance_order import InvoicesUpdateSalesResponseAdvanceOrder
+    from .invoices_update_sales_response_advance_order_lines_item import (
+        InvoicesUpdateSalesResponseAdvanceOrderLinesItem,
+    )
     from .invoices_update_sales_response_delivery_address import InvoicesUpdateSalesResponseDeliveryAddress
     from .invoices_update_sales_response_lines_item import InvoicesUpdateSalesResponseLinesItem
     from .invoices_update_sales_response_lines_item_recognition_method import (
@@ -513,6 +547,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoiceTemplatesUpdateSalesResponseLinesItem": ".invoice_templates_update_sales_response_lines_item",
     "InvoiceTemplatesUpdateSalesResponseSupplyType": ".invoice_templates_update_sales_response_supply_type",
     "InvoicesApplyAdvanceSalesResponse": ".invoices_apply_advance_sales_response",
+    "InvoicesApplyAdvanceSalesResponseAdvanceOrder": ".invoices_apply_advance_sales_response_advance_order",
+    "InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem": ".invoices_apply_advance_sales_response_advance_order_lines_item",
     "InvoicesApplyAdvanceSalesResponseDeliveryAddress": ".invoices_apply_advance_sales_response_delivery_address",
     "InvoicesApplyAdvanceSalesResponseLinesItem": ".invoices_apply_advance_sales_response_lines_item",
     "InvoicesApplyAdvanceSalesResponseLinesItemRecognitionMethod": ".invoices_apply_advance_sales_response_lines_item_recognition_method",
@@ -531,6 +567,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesCardPaymentsConnectSalesResponse": ".invoices_card_payments_connect_sales_response",
     "InvoicesCardPaymentsDisconnectSalesResponse": ".invoices_card_payments_disconnect_sales_response",
     "InvoicesCardPaymentsGetSalesResponse": ".invoices_card_payments_get_sales_response",
+    "InvoicesCreateSalesRequestAdvanceOrder": ".invoices_create_sales_request_advance_order",
+    "InvoicesCreateSalesRequestAdvanceOrderLinesItem": ".invoices_create_sales_request_advance_order_lines_item",
     "InvoicesCreateSalesRequestDeliveryAddress": ".invoices_create_sales_request_delivery_address",
     "InvoicesCreateSalesRequestLinesItem": ".invoices_create_sales_request_lines_item",
     "InvoicesCreateSalesRequestLinesItemQuantity": ".invoices_create_sales_request_lines_item_quantity",
@@ -541,6 +579,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesCreateSalesRequestType": ".invoices_create_sales_request_type",
     "InvoicesCreateSalesRequestVatScheme": ".invoices_create_sales_request_vat_scheme",
     "InvoicesCreateSalesResponse": ".invoices_create_sales_response",
+    "InvoicesCreateSalesResponseAdvanceOrder": ".invoices_create_sales_response_advance_order",
+    "InvoicesCreateSalesResponseAdvanceOrderLinesItem": ".invoices_create_sales_response_advance_order_lines_item",
     "InvoicesCreateSalesResponseDeliveryAddress": ".invoices_create_sales_response_delivery_address",
     "InvoicesCreateSalesResponseLinesItem": ".invoices_create_sales_response_lines_item",
     "InvoicesCreateSalesResponseLinesItemRecognitionMethod": ".invoices_create_sales_response_lines_item_recognition_method",
@@ -566,6 +606,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesEinvoiceStatusSalesResponseTransport": ".invoices_einvoice_status_sales_response_transport",
     "InvoicesEinvoiceXmlSalesResponse": ".invoices_einvoice_xml_sales_response",
     "InvoicesGetSalesResponse": ".invoices_get_sales_response",
+    "InvoicesGetSalesResponseAdvanceOrder": ".invoices_get_sales_response_advance_order",
+    "InvoicesGetSalesResponseAdvanceOrderLinesItem": ".invoices_get_sales_response_advance_order_lines_item",
     "InvoicesGetSalesResponseDeliveryAddress": ".invoices_get_sales_response_delivery_address",
     "InvoicesGetSalesResponseLinesItem": ".invoices_get_sales_response_lines_item",
     "InvoicesGetSalesResponseLinesItemRecognitionMethod": ".invoices_get_sales_response_lines_item_recognition_method",
@@ -582,6 +624,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesGetSalesResponseVatEvidenceVies": ".invoices_get_sales_response_vat_evidence_vies",
     "InvoicesGetSalesResponseVatScheme": ".invoices_get_sales_response_vat_scheme",
     "InvoicesIssueSalesResponse": ".invoices_issue_sales_response",
+    "InvoicesIssueSalesResponseAdvanceOrder": ".invoices_issue_sales_response_advance_order",
+    "InvoicesIssueSalesResponseAdvanceOrderLinesItem": ".invoices_issue_sales_response_advance_order_lines_item",
     "InvoicesIssueSalesResponseDeliveryAddress": ".invoices_issue_sales_response_delivery_address",
     "InvoicesIssueSalesResponseLinesItem": ".invoices_issue_sales_response_lines_item",
     "InvoicesIssueSalesResponseLinesItemRecognitionMethod": ".invoices_issue_sales_response_lines_item_recognition_method",
@@ -606,12 +650,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesListSalesRequestSortItemDir": ".invoices_list_sales_request_sort_item_dir",
     "InvoicesListSalesResponse": ".invoices_list_sales_response",
     "InvoicesListSalesResponseRowsItem": ".invoices_list_sales_response_rows_item",
+    "InvoicesListSalesResponseRowsItemAdvanceOrder": ".invoices_list_sales_response_rows_item_advance_order",
+    "InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem": ".invoices_list_sales_response_rows_item_advance_order_lines_item",
     "InvoicesListSalesResponseRowsItemDeliveryAddress": ".invoices_list_sales_response_rows_item_delivery_address",
     "InvoicesListSalesResponseRowsItemPaymentStatus": ".invoices_list_sales_response_rows_item_payment_status",
     "InvoicesListSalesResponseRowsItemStatus": ".invoices_list_sales_response_rows_item_status",
     "InvoicesListSalesResponseRowsItemType": ".invoices_list_sales_response_rows_item_type",
     "InvoicesListSalesResponseRowsItemVatScheme": ".invoices_list_sales_response_rows_item_vat_scheme",
     "InvoicesLockSalesResponse": ".invoices_lock_sales_response",
+    "InvoicesLockSalesResponseAdvanceOrder": ".invoices_lock_sales_response_advance_order",
+    "InvoicesLockSalesResponseAdvanceOrderLinesItem": ".invoices_lock_sales_response_advance_order_lines_item",
     "InvoicesLockSalesResponseDeliveryAddress": ".invoices_lock_sales_response_delivery_address",
     "InvoicesLockSalesResponseLinesItem": ".invoices_lock_sales_response_lines_item",
     "InvoicesLockSalesResponseLinesItemRecognitionMethod": ".invoices_lock_sales_response_lines_item_recognition_method",
@@ -639,6 +687,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesPeppolStatusSalesResponseStatus": ".invoices_peppol_status_sales_response_status",
     "InvoicesPeppolXmlSalesResponse": ".invoices_peppol_xml_sales_response",
     "InvoicesReverseSalesResponse": ".invoices_reverse_sales_response",
+    "InvoicesReverseSalesResponseAdvanceOrder": ".invoices_reverse_sales_response_advance_order",
+    "InvoicesReverseSalesResponseAdvanceOrderLinesItem": ".invoices_reverse_sales_response_advance_order_lines_item",
     "InvoicesReverseSalesResponseDeliveryAddress": ".invoices_reverse_sales_response_delivery_address",
     "InvoicesReverseSalesResponseLinesItem": ".invoices_reverse_sales_response_lines_item",
     "InvoicesReverseSalesResponseLinesItemRecognitionMethod": ".invoices_reverse_sales_response_lines_item_recognition_method",
@@ -657,6 +707,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesSendSalesRequestLocale": ".invoices_send_sales_request_locale",
     "InvoicesSendSalesResponse": ".invoices_send_sales_response",
     "InvoicesUnlockSalesResponse": ".invoices_unlock_sales_response",
+    "InvoicesUnlockSalesResponseAdvanceOrder": ".invoices_unlock_sales_response_advance_order",
+    "InvoicesUnlockSalesResponseAdvanceOrderLinesItem": ".invoices_unlock_sales_response_advance_order_lines_item",
     "InvoicesUnlockSalesResponseDeliveryAddress": ".invoices_unlock_sales_response_delivery_address",
     "InvoicesUnlockSalesResponseLinesItem": ".invoices_unlock_sales_response_lines_item",
     "InvoicesUnlockSalesResponseLinesItemRecognitionMethod": ".invoices_unlock_sales_response_lines_item_recognition_method",
@@ -672,6 +724,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesUnlockSalesResponseVatEvidenceScheme": ".invoices_unlock_sales_response_vat_evidence_scheme",
     "InvoicesUnlockSalesResponseVatEvidenceVies": ".invoices_unlock_sales_response_vat_evidence_vies",
     "InvoicesUnlockSalesResponseVatScheme": ".invoices_unlock_sales_response_vat_scheme",
+    "InvoicesUpdateSalesRequestAdvanceOrder": ".invoices_update_sales_request_advance_order",
+    "InvoicesUpdateSalesRequestAdvanceOrderLinesItem": ".invoices_update_sales_request_advance_order_lines_item",
     "InvoicesUpdateSalesRequestDeliveryAddress": ".invoices_update_sales_request_delivery_address",
     "InvoicesUpdateSalesRequestLinesItem": ".invoices_update_sales_request_lines_item",
     "InvoicesUpdateSalesRequestLinesItemQuantity": ".invoices_update_sales_request_lines_item_quantity",
@@ -681,6 +735,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicesUpdateSalesRequestLocale": ".invoices_update_sales_request_locale",
     "InvoicesUpdateSalesRequestVatScheme": ".invoices_update_sales_request_vat_scheme",
     "InvoicesUpdateSalesResponse": ".invoices_update_sales_response",
+    "InvoicesUpdateSalesResponseAdvanceOrder": ".invoices_update_sales_response_advance_order",
+    "InvoicesUpdateSalesResponseAdvanceOrderLinesItem": ".invoices_update_sales_response_advance_order_lines_item",
     "InvoicesUpdateSalesResponseDeliveryAddress": ".invoices_update_sales_response_delivery_address",
     "InvoicesUpdateSalesResponseLinesItem": ".invoices_update_sales_response_lines_item",
     "InvoicesUpdateSalesResponseLinesItemRecognitionMethod": ".invoices_update_sales_response_lines_item_recognition_method",
@@ -878,6 +934,8 @@ __all__ = [
     "InvoiceTemplatesUpdateSalesResponseLinesItem",
     "InvoiceTemplatesUpdateSalesResponseSupplyType",
     "InvoicesApplyAdvanceSalesResponse",
+    "InvoicesApplyAdvanceSalesResponseAdvanceOrder",
+    "InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem",
     "InvoicesApplyAdvanceSalesResponseDeliveryAddress",
     "InvoicesApplyAdvanceSalesResponseLinesItem",
     "InvoicesApplyAdvanceSalesResponseLinesItemRecognitionMethod",
@@ -896,6 +954,8 @@ __all__ = [
     "InvoicesCardPaymentsConnectSalesResponse",
     "InvoicesCardPaymentsDisconnectSalesResponse",
     "InvoicesCardPaymentsGetSalesResponse",
+    "InvoicesCreateSalesRequestAdvanceOrder",
+    "InvoicesCreateSalesRequestAdvanceOrderLinesItem",
     "InvoicesCreateSalesRequestDeliveryAddress",
     "InvoicesCreateSalesRequestLinesItem",
     "InvoicesCreateSalesRequestLinesItemQuantity",
@@ -906,6 +966,8 @@ __all__ = [
     "InvoicesCreateSalesRequestType",
     "InvoicesCreateSalesRequestVatScheme",
     "InvoicesCreateSalesResponse",
+    "InvoicesCreateSalesResponseAdvanceOrder",
+    "InvoicesCreateSalesResponseAdvanceOrderLinesItem",
     "InvoicesCreateSalesResponseDeliveryAddress",
     "InvoicesCreateSalesResponseLinesItem",
     "InvoicesCreateSalesResponseLinesItemRecognitionMethod",
@@ -931,6 +993,8 @@ __all__ = [
     "InvoicesEinvoiceStatusSalesResponseTransport",
     "InvoicesEinvoiceXmlSalesResponse",
     "InvoicesGetSalesResponse",
+    "InvoicesGetSalesResponseAdvanceOrder",
+    "InvoicesGetSalesResponseAdvanceOrderLinesItem",
     "InvoicesGetSalesResponseDeliveryAddress",
     "InvoicesGetSalesResponseLinesItem",
     "InvoicesGetSalesResponseLinesItemRecognitionMethod",
@@ -947,6 +1011,8 @@ __all__ = [
     "InvoicesGetSalesResponseVatEvidenceVies",
     "InvoicesGetSalesResponseVatScheme",
     "InvoicesIssueSalesResponse",
+    "InvoicesIssueSalesResponseAdvanceOrder",
+    "InvoicesIssueSalesResponseAdvanceOrderLinesItem",
     "InvoicesIssueSalesResponseDeliveryAddress",
     "InvoicesIssueSalesResponseLinesItem",
     "InvoicesIssueSalesResponseLinesItemRecognitionMethod",
@@ -971,12 +1037,16 @@ __all__ = [
     "InvoicesListSalesRequestSortItemDir",
     "InvoicesListSalesResponse",
     "InvoicesListSalesResponseRowsItem",
+    "InvoicesListSalesResponseRowsItemAdvanceOrder",
+    "InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem",
     "InvoicesListSalesResponseRowsItemDeliveryAddress",
     "InvoicesListSalesResponseRowsItemPaymentStatus",
     "InvoicesListSalesResponseRowsItemStatus",
     "InvoicesListSalesResponseRowsItemType",
     "InvoicesListSalesResponseRowsItemVatScheme",
     "InvoicesLockSalesResponse",
+    "InvoicesLockSalesResponseAdvanceOrder",
+    "InvoicesLockSalesResponseAdvanceOrderLinesItem",
     "InvoicesLockSalesResponseDeliveryAddress",
     "InvoicesLockSalesResponseLinesItem",
     "InvoicesLockSalesResponseLinesItemRecognitionMethod",
@@ -1004,6 +1074,8 @@ __all__ = [
     "InvoicesPeppolStatusSalesResponseStatus",
     "InvoicesPeppolXmlSalesResponse",
     "InvoicesReverseSalesResponse",
+    "InvoicesReverseSalesResponseAdvanceOrder",
+    "InvoicesReverseSalesResponseAdvanceOrderLinesItem",
     "InvoicesReverseSalesResponseDeliveryAddress",
     "InvoicesReverseSalesResponseLinesItem",
     "InvoicesReverseSalesResponseLinesItemRecognitionMethod",
@@ -1022,6 +1094,8 @@ __all__ = [
     "InvoicesSendSalesRequestLocale",
     "InvoicesSendSalesResponse",
     "InvoicesUnlockSalesResponse",
+    "InvoicesUnlockSalesResponseAdvanceOrder",
+    "InvoicesUnlockSalesResponseAdvanceOrderLinesItem",
     "InvoicesUnlockSalesResponseDeliveryAddress",
     "InvoicesUnlockSalesResponseLinesItem",
     "InvoicesUnlockSalesResponseLinesItemRecognitionMethod",
@@ -1037,6 +1111,8 @@ __all__ = [
     "InvoicesUnlockSalesResponseVatEvidenceScheme",
     "InvoicesUnlockSalesResponseVatEvidenceVies",
     "InvoicesUnlockSalesResponseVatScheme",
+    "InvoicesUpdateSalesRequestAdvanceOrder",
+    "InvoicesUpdateSalesRequestAdvanceOrderLinesItem",
     "InvoicesUpdateSalesRequestDeliveryAddress",
     "InvoicesUpdateSalesRequestLinesItem",
     "InvoicesUpdateSalesRequestLinesItemQuantity",
@@ -1046,6 +1122,8 @@ __all__ = [
     "InvoicesUpdateSalesRequestLocale",
     "InvoicesUpdateSalesRequestVatScheme",
     "InvoicesUpdateSalesResponse",
+    "InvoicesUpdateSalesResponseAdvanceOrder",
+    "InvoicesUpdateSalesResponseAdvanceOrderLinesItem",
     "InvoicesUpdateSalesResponseDeliveryAddress",
     "InvoicesUpdateSalesResponseLinesItem",
     "InvoicesUpdateSalesResponseLinesItemRecognitionMethod",

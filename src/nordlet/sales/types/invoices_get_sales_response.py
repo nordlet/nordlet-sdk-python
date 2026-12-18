@@ -7,6 +7,7 @@ import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
+from .invoices_get_sales_response_advance_order import InvoicesGetSalesResponseAdvanceOrder
 from .invoices_get_sales_response_delivery_address import InvoicesGetSalesResponseDeliveryAddress
 from .invoices_get_sales_response_lines_item import InvoicesGetSalesResponseLinesItem
 from .invoices_get_sales_response_payment_status import InvoicesGetSalesResponsePaymentStatus
@@ -155,6 +156,18 @@ class InvoicesGetSalesResponse(UniversalBaseModel):
     order_number: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="orderNumber"), pydantic.Field(alias="orderNumber")
     ] = None
+    advance_order: typing_extensions.Annotated[
+        typing.Optional[InvoicesGetSalesResponseAdvanceOrder],
+        FieldMetadata(alias="advanceOrder"),
+        pydantic.Field(
+            alias="advanceOrder",
+            description="The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).",
+        ),
+    ] = None
+    """
+    The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+    """
+
     issued_by_name: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="issuedByName"), pydantic.Field(alias="issuedByName")
     ] = None
