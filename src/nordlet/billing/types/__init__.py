@@ -66,6 +66,7 @@ if typing.TYPE_CHECKING:
     from .flat_rate_confirm_billing_response_site import FlatRateConfirmBillingResponseSite
     from .flat_rate_confirm_billing_response_status import FlatRateConfirmBillingResponseStatus
     from .flat_rate_confirm_billing_response_top_up import FlatRateConfirmBillingResponseTopUp
+    from .flat_rate_create_billing_request_interval import FlatRateCreateBillingRequestInterval
     from .flat_rate_create_billing_request_locale import FlatRateCreateBillingRequestLocale
     from .flat_rate_create_billing_request_plan import FlatRateCreateBillingRequestPlan
     from .flat_rate_create_billing_response import FlatRateCreateBillingResponse
@@ -165,6 +166,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlatRateConfirmBillingResponseSite": ".flat_rate_confirm_billing_response_site",
     "FlatRateConfirmBillingResponseStatus": ".flat_rate_confirm_billing_response_status",
     "FlatRateConfirmBillingResponseTopUp": ".flat_rate_confirm_billing_response_top_up",
+    "FlatRateCreateBillingRequestInterval": ".flat_rate_create_billing_request_interval",
     "FlatRateCreateBillingRequestLocale": ".flat_rate_create_billing_request_locale",
     "FlatRateCreateBillingRequestPlan": ".flat_rate_create_billing_request_plan",
     "FlatRateCreateBillingResponse": ".flat_rate_create_billing_response",
@@ -288,6 +290,7 @@ __all__ = [
     "FlatRateConfirmBillingResponseSite",
     "FlatRateConfirmBillingResponseStatus",
     "FlatRateConfirmBillingResponseTopUp",
+    "FlatRateCreateBillingRequestInterval",
     "FlatRateCreateBillingRequestLocale",
     "FlatRateCreateBillingRequestPlan",
     "FlatRateCreateBillingResponse",

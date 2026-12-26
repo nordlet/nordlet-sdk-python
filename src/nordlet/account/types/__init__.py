@@ -101,6 +101,9 @@ if typing.TYPE_CHECKING:
     from .export_account_response_referral_points_item import ExportAccountResponseReferralPointsItem
     from .export_account_response_sessions_item import ExportAccountResponseSessionsItem
     from .export_account_response_user import ExportAccountResponseUser
+    from .feedback_submit_account_request_category import FeedbackSubmitAccountRequestCategory
+    from .feedback_submit_account_request_source import FeedbackSubmitAccountRequestSource
+    from .feedback_submit_account_response import FeedbackSubmitAccountResponse
     from .invites_accept_account_request_locale import InvitesAcceptAccountRequestLocale
     from .invites_accept_account_response import InvitesAcceptAccountResponse
     from .invites_accept_account_response_user import InvitesAcceptAccountResponseUser
@@ -138,6 +141,7 @@ if typing.TYPE_CHECKING:
     from .oauth_authorize_approve_account_response import OauthAuthorizeApproveAccountResponse
     from .oauth_authorize_deny_account_response import OauthAuthorizeDenyAccountResponse
     from .oauth_authorize_describe_account_response import OauthAuthorizeDescribeAccountResponse
+    from .oauth_providers_account_response import OauthProvidersAccountResponse
     from .profile_update_account_response import ProfileUpdateAccountResponse
     from .referral_convert_account_response import ReferralConvertAccountResponse
     from .referral_get_account_response import ReferralGetAccountResponse
@@ -234,6 +238,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExportAccountResponseReferralPointsItem": ".export_account_response_referral_points_item",
     "ExportAccountResponseSessionsItem": ".export_account_response_sessions_item",
     "ExportAccountResponseUser": ".export_account_response_user",
+    "FeedbackSubmitAccountRequestCategory": ".feedback_submit_account_request_category",
+    "FeedbackSubmitAccountRequestSource": ".feedback_submit_account_request_source",
+    "FeedbackSubmitAccountResponse": ".feedback_submit_account_response",
     "InvitesAcceptAccountRequestLocale": ".invites_accept_account_request_locale",
     "InvitesAcceptAccountResponse": ".invites_accept_account_response",
     "InvitesAcceptAccountResponseUser": ".invites_accept_account_response_user",
@@ -271,6 +278,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OauthAuthorizeApproveAccountResponse": ".oauth_authorize_approve_account_response",
     "OauthAuthorizeDenyAccountResponse": ".oauth_authorize_deny_account_response",
     "OauthAuthorizeDescribeAccountResponse": ".oauth_authorize_describe_account_response",
+    "OauthProvidersAccountResponse": ".oauth_providers_account_response",
     "ProfileUpdateAccountResponse": ".profile_update_account_response",
     "ReferralConvertAccountResponse": ".referral_convert_account_response",
     "ReferralGetAccountResponse": ".referral_get_account_response",
@@ -391,6 +399,9 @@ __all__ = [
     "ExportAccountResponseReferralPointsItem",
     "ExportAccountResponseSessionsItem",
     "ExportAccountResponseUser",
+    "FeedbackSubmitAccountRequestCategory",
+    "FeedbackSubmitAccountRequestSource",
+    "FeedbackSubmitAccountResponse",
     "InvitesAcceptAccountRequestLocale",
     "InvitesAcceptAccountResponse",
     "InvitesAcceptAccountResponseUser",
@@ -428,6 +439,7 @@ __all__ = [
     "OauthAuthorizeApproveAccountResponse",
     "OauthAuthorizeDenyAccountResponse",
     "OauthAuthorizeDescribeAccountResponse",
+    "OauthProvidersAccountResponse",
     "ProfileUpdateAccountResponse",
     "ReferralConvertAccountResponse",
     "ReferralGetAccountResponse",

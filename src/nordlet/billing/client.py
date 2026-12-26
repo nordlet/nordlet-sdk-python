@@ -14,6 +14,7 @@ from .types.account_set_overdraft_cap_billing_response import AccountSetOverdraf
 from .types.account_set_plan_billing_request_plan import AccountSetPlanBillingRequestPlan
 from .types.account_set_plan_billing_response import AccountSetPlanBillingResponse
 from .types.flat_rate_confirm_billing_response import FlatRateConfirmBillingResponse
+from .types.flat_rate_create_billing_request_interval import FlatRateCreateBillingRequestInterval
 from .types.flat_rate_create_billing_request_locale import FlatRateCreateBillingRequestLocale
 from .types.flat_rate_create_billing_request_plan import FlatRateCreateBillingRequestPlan
 from .types.flat_rate_create_billing_response import FlatRateCreateBillingResponse
@@ -297,7 +298,7 @@ class BillingClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> FreeSandboxStartBillingResponse:
         """
-        Start the free sandbox plan of the caller's `app` billing account: one sandbox company, free for 14 days from now, without a payment; calls made with an API key or through MCP answer 402 while the account has no credits. A free sandbox that is already running keeps its end date. After `trialEndsAt` the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the `invoice` site, when a paid plan is already active, and when the free sandbox of this account has already ended.
+        Start the free sandbox plan of the caller's `app` billing account: one sandbox company, free for 14 days from now (or more with an active promo code), without a payment, with 2.00 EUR of starter API and MCP credits (or the promo campaign's bonus credits). A free sandbox that is already running keeps its end date. After `trialEndsAt` the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the `invoice` site, when a paid plan is already active, and when the free sandbox of this account has already ended.
 
         Parameters
         ----------
@@ -326,6 +327,7 @@ class BillingClient:
         *,
         locale: typing.Optional[FlatRateCreateBillingRequestLocale] = OMIT,
         plan: typing.Optional[FlatRateCreateBillingRequestPlan] = OMIT,
+        interval: typing.Optional[FlatRateCreateBillingRequestInterval] = OMIT,
         convert_company_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> FlatRateCreateBillingResponse:
@@ -337,6 +339,8 @@ class BillingClient:
         locale : typing.Optional[FlatRateCreateBillingRequestLocale]
 
         plan : typing.Optional[FlatRateCreateBillingRequestPlan]
+
+        interval : typing.Optional[FlatRateCreateBillingRequestInterval]
 
         convert_company_id : typing.Optional[str]
 
@@ -358,7 +362,11 @@ class BillingClient:
         client.billing.flat_rate_create()
         """
         _response = self._raw_client.flat_rate_create(
-            locale=locale, plan=plan, convert_company_id=convert_company_id, request_options=request_options
+            locale=locale,
+            plan=plan,
+            interval=interval,
+            convert_company_id=convert_company_id,
+            request_options=request_options,
         )
         return _response.data
 
@@ -852,7 +860,7 @@ class AsyncBillingClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> FreeSandboxStartBillingResponse:
         """
-        Start the free sandbox plan of the caller's `app` billing account: one sandbox company, free for 14 days from now, without a payment; calls made with an API key or through MCP answer 402 while the account has no credits. A free sandbox that is already running keeps its end date. After `trialEndsAt` the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the `invoice` site, when a paid plan is already active, and when the free sandbox of this account has already ended.
+        Start the free sandbox plan of the caller's `app` billing account: one sandbox company, free for 14 days from now (or more with an active promo code), without a payment, with 2.00 EUR of starter API and MCP credits (or the promo campaign's bonus credits). A free sandbox that is already running keeps its end date. After `trialEndsAt` the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the `invoice` site, when a paid plan is already active, and when the free sandbox of this account has already ended.
 
         Parameters
         ----------
@@ -889,6 +897,7 @@ class AsyncBillingClient:
         *,
         locale: typing.Optional[FlatRateCreateBillingRequestLocale] = OMIT,
         plan: typing.Optional[FlatRateCreateBillingRequestPlan] = OMIT,
+        interval: typing.Optional[FlatRateCreateBillingRequestInterval] = OMIT,
         convert_company_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> FlatRateCreateBillingResponse:
@@ -900,6 +909,8 @@ class AsyncBillingClient:
         locale : typing.Optional[FlatRateCreateBillingRequestLocale]
 
         plan : typing.Optional[FlatRateCreateBillingRequestPlan]
+
+        interval : typing.Optional[FlatRateCreateBillingRequestInterval]
 
         convert_company_id : typing.Optional[str]
 
@@ -929,7 +940,11 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.flat_rate_create(
-            locale=locale, plan=plan, convert_company_id=convert_company_id, request_options=request_options
+            locale=locale,
+            plan=plan,
+            interval=interval,
+            convert_company_id=convert_company_id,
+            request_options=request_options,
         )
         return _response.data
 

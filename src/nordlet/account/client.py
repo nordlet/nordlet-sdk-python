@@ -46,6 +46,9 @@ from .types.delete_account_response import DeleteAccountResponse
 from .types.email_change_request_account_request_locale import EmailChangeRequestAccountRequestLocale
 from .types.email_change_request_account_response import EmailChangeRequestAccountResponse
 from .types.export_account_response import ExportAccountResponse
+from .types.feedback_submit_account_request_category import FeedbackSubmitAccountRequestCategory
+from .types.feedback_submit_account_request_source import FeedbackSubmitAccountRequestSource
+from .types.feedback_submit_account_response import FeedbackSubmitAccountResponse
 from .types.invites_accept_account_request_locale import InvitesAcceptAccountRequestLocale
 from .types.invites_accept_account_response import InvitesAcceptAccountResponse
 from .types.invites_create_account_request_locale import InvitesCreateAccountRequestLocale
@@ -70,6 +73,7 @@ from .types.members_transfer_ownership_account_response import MembersTransferOw
 from .types.oauth_authorize_approve_account_response import OauthAuthorizeApproveAccountResponse
 from .types.oauth_authorize_deny_account_response import OauthAuthorizeDenyAccountResponse
 from .types.oauth_authorize_describe_account_response import OauthAuthorizeDescribeAccountResponse
+from .types.oauth_providers_account_response import OauthProvidersAccountResponse
 from .types.profile_update_account_response import ProfileUpdateAccountResponse
 from .types.referral_convert_account_response import ReferralConvertAccountResponse
 from .types.referral_get_account_response import ReferralGetAccountResponse
@@ -113,11 +117,15 @@ class AccountClient:
         accept_terms: typing.Optional[bool] = OMIT,
         accept_dpa: typing.Optional[bool] = OMIT,
         referral_code: typing.Optional[str] = OMIT,
+        promo_code: typing.Optional[str] = OMIT,
+        utm_source: typing.Optional[str] = OMIT,
+        utm_medium: typing.Optional[str] = OMIT,
+        utm_campaign: typing.Optional[str] = OMIT,
         app: typing.Optional[LoginLinkRequestAccountRequestApp] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> LoginLinkRequestAccountResponse:
         """
-        Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa` and `referralCode` are stored with the link and used when the address has no account yet.
+        Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa`, `referralCode`, `promoCode`, `utmSource`, `utmMedium` and `utmCampaign` are stored with the link and used when the address has no account yet.
 
         Parameters
         ----------
@@ -130,6 +138,14 @@ class AccountClient:
         accept_dpa : typing.Optional[bool]
 
         referral_code : typing.Optional[str]
+
+        promo_code : typing.Optional[str]
+
+        utm_source : typing.Optional[str]
+
+        utm_medium : typing.Optional[str]
+
+        utm_campaign : typing.Optional[str]
 
         app : typing.Optional[LoginLinkRequestAccountRequestApp]
 
@@ -158,6 +174,10 @@ class AccountClient:
             accept_terms=accept_terms,
             accept_dpa=accept_dpa,
             referral_code=referral_code,
+            promo_code=promo_code,
+            utm_source=utm_source,
+            utm_medium=utm_medium,
+            utm_campaign=utm_campaign,
             app=app,
             request_options=request_options,
         )
@@ -648,6 +668,7 @@ class AccountClient:
         country_code: typing.Optional[CompaniesCreateAccountRequestCountryCode] = OMIT,
         base_currency: typing.Optional[str] = OMIT,
         is_sandbox: typing.Optional[bool] = OMIT,
+        seed_sample_data: typing.Optional[bool] = OMIT,
         cash_basis: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CompaniesCreateAccountResponse:
@@ -751,6 +772,9 @@ class AccountClient:
         is_sandbox : typing.Optional[bool]
             Sandbox companies hold test data and are purged immediately on delete; `companies/convert-to-live` turns one into a live company
 
+        seed_sample_data : typing.Optional[bool]
+            When `isSandbox` is true, preload one sample customer, one consulting service item and one draft invoice so the sandbox is ready to explore immediately
+
         cash_basis : typing.Optional[bool]
             The company determines its profit on a cash basis (receipts and payments, in Germany the Einnahmenüberschussrechnung of § 4 Abs. 3 EStG); it gets the cash-basis returns in its filing calendar (immutable after creation)
 
@@ -815,6 +839,7 @@ class AccountClient:
             country_code=country_code,
             base_currency=base_currency,
             is_sandbox=is_sandbox,
+            seed_sample_data=seed_sample_data,
             cash_basis=cash_basis,
             request_options=request_options,
         )
@@ -1860,6 +1885,52 @@ class AccountClient:
         _response = self._raw_client.table_settings_list(request_options=request_options)
         return _response.data
 
+    def feedback_submit(
+        self,
+        *,
+        message: str,
+        category: typing.Optional[FeedbackSubmitAccountRequestCategory] = OMIT,
+        source: typing.Optional[FeedbackSubmitAccountRequestSource] = OMIT,
+        operation: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> FeedbackSubmitAccountResponse:
+        """
+        Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the `operation` where the issue happened; when a company is selected, its id is stored with the report.
+
+        Parameters
+        ----------
+        message : str
+
+        category : typing.Optional[FeedbackSubmitAccountRequestCategory]
+
+        source : typing.Optional[FeedbackSubmitAccountRequestSource]
+
+        operation : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        FeedbackSubmitAccountResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.account.feedback_submit(
+            message="message",
+        )
+        """
+        _response = self._raw_client.feedback_submit(
+            message=message, category=category, source=source, operation=operation, request_options=request_options
+        )
+        return _response.data
+
     def oauth_authorize_describe(
         self,
         *,
@@ -2056,6 +2127,34 @@ class AccountClient:
             resource=resource,
             request_options=request_options,
         )
+        return _response.data
+
+    def oauth_providers(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> OauthProvidersAccountResponse:
+        """
+        Return which social sign-in providers (Google and GitHub) are configured on this server.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OauthProvidersAccountResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.account.oauth_providers()
+        """
+        _response = self._raw_client.oauth_providers(request_options=request_options)
         return _response.data
 
     def two_factor_get(self, *, request_options: typing.Optional[RequestOptions] = None) -> TwoFactorGetAccountResponse:
@@ -2264,11 +2363,15 @@ class AsyncAccountClient:
         accept_terms: typing.Optional[bool] = OMIT,
         accept_dpa: typing.Optional[bool] = OMIT,
         referral_code: typing.Optional[str] = OMIT,
+        promo_code: typing.Optional[str] = OMIT,
+        utm_source: typing.Optional[str] = OMIT,
+        utm_medium: typing.Optional[str] = OMIT,
+        utm_campaign: typing.Optional[str] = OMIT,
         app: typing.Optional[LoginLinkRequestAccountRequestApp] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> LoginLinkRequestAccountResponse:
         """
-        Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa` and `referralCode` are stored with the link and used when the address has no account yet.
+        Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa`, `referralCode`, `promoCode`, `utmSource`, `utmMedium` and `utmCampaign` are stored with the link and used when the address has no account yet.
 
         Parameters
         ----------
@@ -2281,6 +2384,14 @@ class AsyncAccountClient:
         accept_dpa : typing.Optional[bool]
 
         referral_code : typing.Optional[str]
+
+        promo_code : typing.Optional[str]
+
+        utm_source : typing.Optional[str]
+
+        utm_medium : typing.Optional[str]
+
+        utm_campaign : typing.Optional[str]
 
         app : typing.Optional[LoginLinkRequestAccountRequestApp]
 
@@ -2317,6 +2428,10 @@ class AsyncAccountClient:
             accept_terms=accept_terms,
             accept_dpa=accept_dpa,
             referral_code=referral_code,
+            promo_code=promo_code,
+            utm_source=utm_source,
+            utm_medium=utm_medium,
+            utm_campaign=utm_campaign,
             app=app,
             request_options=request_options,
         )
@@ -2915,6 +3030,7 @@ class AsyncAccountClient:
         country_code: typing.Optional[CompaniesCreateAccountRequestCountryCode] = OMIT,
         base_currency: typing.Optional[str] = OMIT,
         is_sandbox: typing.Optional[bool] = OMIT,
+        seed_sample_data: typing.Optional[bool] = OMIT,
         cash_basis: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CompaniesCreateAccountResponse:
@@ -3018,6 +3134,9 @@ class AsyncAccountClient:
         is_sandbox : typing.Optional[bool]
             Sandbox companies hold test data and are purged immediately on delete; `companies/convert-to-live` turns one into a live company
 
+        seed_sample_data : typing.Optional[bool]
+            When `isSandbox` is true, preload one sample customer, one consulting service item and one draft invoice so the sandbox is ready to explore immediately
+
         cash_basis : typing.Optional[bool]
             The company determines its profit on a cash basis (receipts and payments, in Germany the Einnahmenüberschussrechnung of § 4 Abs. 3 EStG); it gets the cash-basis returns in its filing calendar (immutable after creation)
 
@@ -3090,6 +3209,7 @@ class AsyncAccountClient:
             country_code=country_code,
             base_currency=base_currency,
             is_sandbox=is_sandbox,
+            seed_sample_data=seed_sample_data,
             cash_basis=cash_basis,
             request_options=request_options,
         )
@@ -4359,6 +4479,60 @@ class AsyncAccountClient:
         _response = await self._raw_client.table_settings_list(request_options=request_options)
         return _response.data
 
+    async def feedback_submit(
+        self,
+        *,
+        message: str,
+        category: typing.Optional[FeedbackSubmitAccountRequestCategory] = OMIT,
+        source: typing.Optional[FeedbackSubmitAccountRequestSource] = OMIT,
+        operation: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> FeedbackSubmitAccountResponse:
+        """
+        Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the `operation` where the issue happened; when a company is selected, its id is stored with the report.
+
+        Parameters
+        ----------
+        message : str
+
+        category : typing.Optional[FeedbackSubmitAccountRequestCategory]
+
+        source : typing.Optional[FeedbackSubmitAccountRequestSource]
+
+        operation : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        FeedbackSubmitAccountResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.account.feedback_submit(
+                message="message",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.feedback_submit(
+            message=message, category=category, source=source, operation=operation, request_options=request_options
+        )
+        return _response.data
+
     async def oauth_authorize_describe(
         self,
         *,
@@ -4579,6 +4753,42 @@ class AsyncAccountClient:
             resource=resource,
             request_options=request_options,
         )
+        return _response.data
+
+    async def oauth_providers(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> OauthProvidersAccountResponse:
+        """
+        Return which social sign-in providers (Google and GitHub) are configured on this server.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OauthProvidersAccountResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.account.oauth_providers()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.oauth_providers(request_options=request_options)
         return _response.data
 
     async def two_factor_get(

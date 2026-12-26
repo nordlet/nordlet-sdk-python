@@ -1116,7 +1116,7 @@ client.reference.currencies_list()
 <dl>
 <dd>
 
-Lists the company's VAT types (code, country, name and rate). A document line names one in `vatClassifierCode` and takes its rate, VAT scheme and return boxes from it; a company that has VAT types refuses a line without one (422). `side` says whether the type is for sale lines, purchase lines or both, `scheme` is its VAT scheme and `nameEn` its English name; both are null for a type the company added itself. A type without a rate takes the line's `vatRatePercent` on the sides where `rateFromLine` is true, and 0% elsewhere. Filterable by `code`, `countryCode`, `ratePercent`, `side` and `scheme`; `side` and `scheme` take `eq`, `ne` and `in`, and `side` `sale` or `purchase` also matches the types for both sides. Sortable by `code` and `ratePercent`.
+Lists the company's VAT types (code, country, name and rate). A document line names one in `vatClassifierCode` and takes its rate, VAT scheme and return boxes from it; a company that has VAT types refuses a line without one (422), except on a sales invoice whose `vatScheme` is `sme_exempt` for a non-VAT payer whose VAT types include no `sme_exempt` sale type. `side` says whether the type is for sale lines, purchase lines or both, `scheme` is its VAT scheme and `nameEn` its English name; both are null for a type the company added itself. A type without a rate takes the line's `vatRatePercent` on the sides where `rateFromLine` is true, and 0% elsewhere. Filterable by `code`, `countryCode`, `ratePercent`, `side` and `scheme`; `side` and `scheme` take `eq`, `ne` and `in`, and `side` `sale` or `purchase` also matches the types for both sides. Sortable by `code` and `ratePercent`.
 </dd>
 </dl>
 </dd>
@@ -70650,7 +70650,7 @@ client.billing.topup_confirm(
 <dl>
 <dd>
 
-Start the free sandbox plan of the caller's `app` billing account: one sandbox company, free for 14 days from now, without a payment; calls made with an API key or through MCP answer 402 while the account has no credits. A free sandbox that is already running keeps its end date. After `trialEndsAt` the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the `invoice` site, when a paid plan is already active, and when the free sandbox of this account has already ended.
+Start the free sandbox plan of the caller's `app` billing account: one sandbox company, free for 14 days from now (or more with an active promo code), without a payment, with 2.00 EUR of starter API and MCP credits (or the promo campaign's bonus credits). A free sandbox that is already running keeps its end date. After `trialEndsAt` the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the `invoice` site, when a paid plan is already active, and when the free sandbox of this account has already ended.
 </dd>
 </dl>
 </dd>
@@ -70761,6 +70761,14 @@ client.billing.flat_rate_create()
 <dd>
 
 **plan:** `typing.Optional[FlatRateCreateBillingRequestPlan]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `typing.Optional[FlatRateCreateBillingRequestInterval]` 
     
 </dd>
 </dl>
@@ -71162,7 +71170,7 @@ client.billing.usage_list(
 <dl>
 <dd>
 
-Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa` and `referralCode` are stored with the link and used when the address has no account yet.
+Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa`, `referralCode`, `promoCode`, `utmSource`, `utmMedium` and `utmCampaign` are stored with the link and used when the address has no account yet.
 </dd>
 </dl>
 </dd>
@@ -71236,6 +71244,38 @@ client.account.login_link_request(
 <dd>
 
 **referral_code:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**promo_code:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**utm_source:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**utm_medium:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**utm_campaign:** `typing.Optional[str]` 
     
 </dd>
 </dl>
@@ -72612,6 +72652,14 @@ client.account.companies_create(
 <dd>
 
 **is_sandbox:** `typing.Optional[bool]` — Sandbox companies hold test data and are purged immediately on delete; `companies/convert-to-live` turns one into a live company
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed_sample_data:** `typing.Optional[bool]` — When `isSandbox` is true, preload one sample customer, one consulting service item and one draft invoice so the sandbox is ready to explore immediately
     
 </dd>
 </dl>
@@ -74907,6 +74955,103 @@ client.account.table_settings_list()
 </dl>
 </details>
 
+<details><summary><code>client.account.<a href="src/nordlet/account/client.py">feedback_submit</a>(...) -> FeedbackSubmitAccountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the `operation` where the issue happened; when a company is selected, its id is stored with the report.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from nordlet import Nordlet
+from nordlet.environment import NordletEnvironment
+
+client = Nordlet(
+    token="<token>",
+    environment=NordletEnvironment.PRODUCTION,
+)
+
+client.account.feedback_submit(
+    message="message",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**message:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**category:** `typing.Optional[FeedbackSubmitAccountRequestCategory]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `typing.Optional[FeedbackSubmitAccountRequestSource]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**operation:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.account.<a href="src/nordlet/account/client.py">oauth_authorize_describe</a>(...) -> OauthAuthorizeDescribeAccountResponse</code></summary>
 <dl>
 <dd>
@@ -75278,6 +75423,69 @@ client.account.oauth_authorize_deny(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.account.<a href="src/nordlet/account/client.py">oauth_providers</a>() -> OauthProvidersAccountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Return which social sign-in providers (Google and GitHub) are configured on this server.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from nordlet import Nordlet
+from nordlet.environment import NordletEnvironment
+
+client = Nordlet(
+    token="<token>",
+    environment=NordletEnvironment.PRODUCTION,
+)
+
+client.account.oauth_providers()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
 
 <dl>
 <dd>
