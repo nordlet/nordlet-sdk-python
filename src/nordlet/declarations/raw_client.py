@@ -140,6 +140,21 @@ from .types.gb_vat_payments_list_declarations_response import GbVatPaymentsListD
 from .types.gb_vat_penalties_get_declarations_request_device import GbVatPenaltiesGetDeclarationsRequestDevice
 from .types.gb_vat_returns_get_declarations_request_device import GbVatReturnsGetDeclarationsRequestDevice
 from .types.gb_vat_returns_get_declarations_response import GbVatReturnsGetDeclarationsResponse
+from .types.hu_kiva_preview_declarations_response import HuKivaPreviewDeclarationsResponse
+from .types.hu_termination_calculate_declarations_request_salary_changes_item import (
+    HuTerminationCalculateDeclarationsRequestSalaryChangesItem,
+)
+from .types.hu_termination_calculate_declarations_request_termination_type import (
+    HuTerminationCalculateDeclarationsRequestTerminationType,
+)
+from .types.hu_termination_calculate_declarations_response import HuTerminationCalculateDeclarationsResponse
+from .types.hu_termination_certificates_declarations_request_garnishments_item import (
+    HuTerminationCertificatesDeclarationsRequestGarnishmentsItem,
+)
+from .types.hu_termination_certificates_declarations_request_termination_type import (
+    HuTerminationCertificatesDeclarationsRequestTerminationType,
+)
+from .types.hu_termination_certificates_declarations_response import HuTerminationCertificatesDeclarationsResponse
 from .types.ie_b1generate_declarations_response import IeB1GenerateDeclarationsResponse
 from .types.ie_ct1generate_declarations_response import IeCt1GenerateDeclarationsResponse
 from .types.ie_rtd_generate_declarations_response import IeRtdGenerateDeclarationsResponse
@@ -12212,6 +12227,582 @@ class RawDeclarationsClient:
                     EsVerifactuDeclaracionResponsableDeclarationsResponse,
                     parse_obj_as(
                         type_=EsVerifactuDeclaracionResponsableDeclarationsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def hu_termination_calculate(
+        self,
+        *,
+        employee_id: str,
+        termination_date: dt.date,
+        pay_date: dt.date,
+        termination_type: typing.Optional[HuTerminationCalculateDeclarationsRequestTerminationType] = OMIT,
+        notice_date: typing.Optional[dt.date] = OMIT,
+        release_from: typing.Optional[dt.date] = OMIT,
+        salary_changes: typing.Optional[
+            typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem]
+        ] = OMIT,
+        children_under16: typing.Optional[int] = OMIT,
+        disabled_children: typing.Optional[int] = OMIT,
+        severance_months: typing.Optional[int] = OMIT,
+        include_worked_period: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[HuTerminationCalculateDeclarationsResponse]:
+        """
+        Calculates a Hungarian termination payroll settlement (Mt. 69-70. §, 77. §, 115-125. §, 136. § (3), 148-151. §): splits worked days and release-from-work-duties periods (felmentési idő) across calendar months and scheduled base-salary changes (e.g. a 1 January raise during a December-to-January notice period), adds the 6-month wage-supplement daily average, pro-rates unused annual leave for every open year and values it at the exit távolléti díj, computes statutory severance when applicable, and returns both a full tax preview on `payDate` (SZJA, TB, szocho or KIVA) and ready-to-pass `gross` + period-tagged `additions` (`periodFrom`/`periodTo`) for `payroll/runs/create` so the monthly 2608/2708 filing automatically splits 2608M-08 and 2608M-09-02 across insurance periods.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : dt.date
+
+        pay_date : dt.date
+
+        termination_type : typing.Optional[HuTerminationCalculateDeclarationsRequestTerminationType]
+
+        notice_date : typing.Optional[dt.date]
+
+        release_from : typing.Optional[dt.date]
+
+        salary_changes : typing.Optional[typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem]]
+
+        children_under16 : typing.Optional[int]
+
+        disabled_children : typing.Optional[int]
+
+        severance_months : typing.Optional[int]
+
+        include_worked_period : typing.Optional[bool]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[HuTerminationCalculateDeclarationsResponse]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v1/declarations/hu/termination/calculate",
+            method="POST",
+            json={
+                "employeeId": employee_id,
+                "terminationType": termination_type,
+                "terminationDate": termination_date,
+                "payDate": pay_date,
+                "noticeDate": notice_date,
+                "releaseFrom": release_from,
+                "salaryChanges": convert_and_respect_annotation_metadata(
+                    object_=salary_changes,
+                    annotation=typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem],
+                    direction="write",
+                ),
+                "childrenUnder16": children_under16,
+                "disabledChildren": disabled_children,
+                "severanceMonths": severance_months,
+                "includeWorkedPeriod": include_worked_period,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    HuTerminationCalculateDeclarationsResponse,
+                    parse_obj_as(
+                        type_=HuTerminationCalculateDeclarationsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def hu_termination_certificates(
+        self,
+        *,
+        employee_id: str,
+        termination_date: typing.Optional[dt.date] = OMIT,
+        termination_type: typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType] = OMIT,
+        tax_year: typing.Optional[int] = OMIT,
+        children_under16: typing.Optional[int] = OMIT,
+        disabled_children: typing.Optional[int] = OMIT,
+        paternity_leave_days: typing.Optional[int] = OMIT,
+        parental_leave_days: typing.Optional[int] = OMIT,
+        unpaid_leave_over30days: typing.Optional[int] = OMIT,
+        garnishments: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]
+        ] = OMIT,
+        include_html: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[HuTerminationCertificatesDeclarationsResponse]:
+        """
+        Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : typing.Optional[dt.date]
+
+        termination_type : typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType]
+
+        tax_year : typing.Optional[int]
+
+        children_under16 : typing.Optional[int]
+
+        disabled_children : typing.Optional[int]
+
+        paternity_leave_days : typing.Optional[int]
+
+        parental_leave_days : typing.Optional[int]
+
+        unpaid_leave_over30days : typing.Optional[int]
+
+        garnishments : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]]
+
+        include_html : typing.Optional[bool]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[HuTerminationCertificatesDeclarationsResponse]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v1/declarations/hu/termination/certificates",
+            method="POST",
+            json={
+                "employeeId": employee_id,
+                "terminationDate": termination_date,
+                "terminationType": termination_type,
+                "taxYear": tax_year,
+                "childrenUnder16": children_under16,
+                "disabledChildren": disabled_children,
+                "paternityLeaveDays": paternity_leave_days,
+                "parentalLeaveDays": parental_leave_days,
+                "unpaidLeaveOver30Days": unpaid_leave_over30days,
+                "garnishments": convert_and_respect_annotation_metadata(
+                    object_=garnishments,
+                    annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem],
+                    direction="write",
+                ),
+                "includeHtml": include_html,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    HuTerminationCertificatesDeclarationsResponse,
+                    parse_obj_as(
+                        type_=HuTerminationCertificatesDeclarationsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def hu_kiva_preview(
+        self, *, period: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[HuKivaPreviewDeclarationsResponse]:
+        """
+        Previews Hungarian KIVA (kisvállalati adó, Katv., 10% rate) figures for either a quarterly advance (`YYYY-Q1`..`YYYY-Q4`) or an annual settlement (`YYYY`) before generating the `26KIVA` ÁNYK XML via `declarations/calendar/submit`.
+
+        Parameters
+        ----------
+        period : str
+            Quarterly advance period (e.g. `2026-Q4`) or annual tax year (`2026`)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[HuKivaPreviewDeclarationsResponse]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v1/declarations/hu/kiva/preview",
+            method="POST",
+            json={
+                "period": period,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    HuKivaPreviewDeclarationsResponse,
+                    parse_obj_as(
+                        type_=HuKivaPreviewDeclarationsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -36241,6 +36832,582 @@ class AsyncRawDeclarationsClient:
                     EsVerifactuDeclaracionResponsableDeclarationsResponse,
                     parse_obj_as(
                         type_=EsVerifactuDeclaracionResponsableDeclarationsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def hu_termination_calculate(
+        self,
+        *,
+        employee_id: str,
+        termination_date: dt.date,
+        pay_date: dt.date,
+        termination_type: typing.Optional[HuTerminationCalculateDeclarationsRequestTerminationType] = OMIT,
+        notice_date: typing.Optional[dt.date] = OMIT,
+        release_from: typing.Optional[dt.date] = OMIT,
+        salary_changes: typing.Optional[
+            typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem]
+        ] = OMIT,
+        children_under16: typing.Optional[int] = OMIT,
+        disabled_children: typing.Optional[int] = OMIT,
+        severance_months: typing.Optional[int] = OMIT,
+        include_worked_period: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[HuTerminationCalculateDeclarationsResponse]:
+        """
+        Calculates a Hungarian termination payroll settlement (Mt. 69-70. §, 77. §, 115-125. §, 136. § (3), 148-151. §): splits worked days and release-from-work-duties periods (felmentési idő) across calendar months and scheduled base-salary changes (e.g. a 1 January raise during a December-to-January notice period), adds the 6-month wage-supplement daily average, pro-rates unused annual leave for every open year and values it at the exit távolléti díj, computes statutory severance when applicable, and returns both a full tax preview on `payDate` (SZJA, TB, szocho or KIVA) and ready-to-pass `gross` + period-tagged `additions` (`periodFrom`/`periodTo`) for `payroll/runs/create` so the monthly 2608/2708 filing automatically splits 2608M-08 and 2608M-09-02 across insurance periods.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : dt.date
+
+        pay_date : dt.date
+
+        termination_type : typing.Optional[HuTerminationCalculateDeclarationsRequestTerminationType]
+
+        notice_date : typing.Optional[dt.date]
+
+        release_from : typing.Optional[dt.date]
+
+        salary_changes : typing.Optional[typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem]]
+
+        children_under16 : typing.Optional[int]
+
+        disabled_children : typing.Optional[int]
+
+        severance_months : typing.Optional[int]
+
+        include_worked_period : typing.Optional[bool]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[HuTerminationCalculateDeclarationsResponse]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v1/declarations/hu/termination/calculate",
+            method="POST",
+            json={
+                "employeeId": employee_id,
+                "terminationType": termination_type,
+                "terminationDate": termination_date,
+                "payDate": pay_date,
+                "noticeDate": notice_date,
+                "releaseFrom": release_from,
+                "salaryChanges": convert_and_respect_annotation_metadata(
+                    object_=salary_changes,
+                    annotation=typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem],
+                    direction="write",
+                ),
+                "childrenUnder16": children_under16,
+                "disabledChildren": disabled_children,
+                "severanceMonths": severance_months,
+                "includeWorkedPeriod": include_worked_period,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    HuTerminationCalculateDeclarationsResponse,
+                    parse_obj_as(
+                        type_=HuTerminationCalculateDeclarationsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def hu_termination_certificates(
+        self,
+        *,
+        employee_id: str,
+        termination_date: typing.Optional[dt.date] = OMIT,
+        termination_type: typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType] = OMIT,
+        tax_year: typing.Optional[int] = OMIT,
+        children_under16: typing.Optional[int] = OMIT,
+        disabled_children: typing.Optional[int] = OMIT,
+        paternity_leave_days: typing.Optional[int] = OMIT,
+        parental_leave_days: typing.Optional[int] = OMIT,
+        unpaid_leave_over30days: typing.Optional[int] = OMIT,
+        garnishments: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]
+        ] = OMIT,
+        include_html: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[HuTerminationCertificatesDeclarationsResponse]:
+        """
+        Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : typing.Optional[dt.date]
+
+        termination_type : typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType]
+
+        tax_year : typing.Optional[int]
+
+        children_under16 : typing.Optional[int]
+
+        disabled_children : typing.Optional[int]
+
+        paternity_leave_days : typing.Optional[int]
+
+        parental_leave_days : typing.Optional[int]
+
+        unpaid_leave_over30days : typing.Optional[int]
+
+        garnishments : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]]
+
+        include_html : typing.Optional[bool]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[HuTerminationCertificatesDeclarationsResponse]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v1/declarations/hu/termination/certificates",
+            method="POST",
+            json={
+                "employeeId": employee_id,
+                "terminationDate": termination_date,
+                "terminationType": termination_type,
+                "taxYear": tax_year,
+                "childrenUnder16": children_under16,
+                "disabledChildren": disabled_children,
+                "paternityLeaveDays": paternity_leave_days,
+                "parentalLeaveDays": parental_leave_days,
+                "unpaidLeaveOver30Days": unpaid_leave_over30days,
+                "garnishments": convert_and_respect_annotation_metadata(
+                    object_=garnishments,
+                    annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem],
+                    direction="write",
+                ),
+                "includeHtml": include_html,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    HuTerminationCertificatesDeclarationsResponse,
+                    parse_obj_as(
+                        type_=HuTerminationCertificatesDeclarationsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def hu_kiva_preview(
+        self, *, period: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[HuKivaPreviewDeclarationsResponse]:
+        """
+        Previews Hungarian KIVA (kisvállalati adó, Katv., 10% rate) figures for either a quarterly advance (`YYYY-Q1`..`YYYY-Q4`) or an annual settlement (`YYYY`) before generating the `26KIVA` ÁNYK XML via `declarations/calendar/submit`.
+
+        Parameters
+        ----------
+        period : str
+            Quarterly advance period (e.g. `2026-Q4`) or annual tax year (`2026`)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[HuKivaPreviewDeclarationsResponse]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v1/declarations/hu/kiva/preview",
+            method="POST",
+            json={
+                "period": period,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    HuKivaPreviewDeclarationsResponse,
+                    parse_obj_as(
+                        type_=HuKivaPreviewDeclarationsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

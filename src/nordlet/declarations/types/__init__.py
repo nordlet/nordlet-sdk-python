@@ -933,6 +933,94 @@ if typing.TYPE_CHECKING:
         GbVatReturnsGetDeclarationsRequestDeviceWindowSize,
     )
     from .gb_vat_returns_get_declarations_response import GbVatReturnsGetDeclarationsResponse
+    from .hu_kiva_preview_declarations_response import HuKivaPreviewDeclarationsResponse
+    from .hu_kiva_preview_declarations_response_kind import HuKivaPreviewDeclarationsResponseKind
+    from .hu_termination_calculate_declarations_request_salary_changes_item import (
+        HuTerminationCalculateDeclarationsRequestSalaryChangesItem,
+    )
+    from .hu_termination_calculate_declarations_request_termination_type import (
+        HuTerminationCalculateDeclarationsRequestTerminationType,
+    )
+    from .hu_termination_calculate_declarations_response import HuTerminationCalculateDeclarationsResponse
+    from .hu_termination_calculate_declarations_response_additions_item import (
+        HuTerminationCalculateDeclarationsResponseAdditionsItem,
+    )
+    from .hu_termination_calculate_declarations_response_leave_years_item import (
+        HuTerminationCalculateDeclarationsResponseLeaveYearsItem,
+    )
+    from .hu_termination_calculate_declarations_response_leave_years_item_source import (
+        HuTerminationCalculateDeclarationsResponseLeaveYearsItemSource,
+    )
+    from .hu_termination_calculate_declarations_response_periods_item import (
+        HuTerminationCalculateDeclarationsResponsePeriodsItem,
+    )
+    from .hu_termination_calculate_declarations_response_periods_item_kind import (
+        HuTerminationCalculateDeclarationsResponsePeriodsItemKind,
+    )
+    from .hu_termination_calculate_declarations_response_tax_preview import (
+        HuTerminationCalculateDeclarationsResponseTaxPreview,
+    )
+    from .hu_termination_calculate_declarations_response_tax_preview_components_item import (
+        HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItem,
+    )
+    from .hu_termination_calculate_declarations_response_tax_preview_components_item_kind import (
+        HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItemKind,
+    )
+    from .hu_termination_calculate_declarations_response_termination_type import (
+        HuTerminationCalculateDeclarationsResponseTerminationType,
+    )
+    from .hu_termination_certificates_declarations_request_garnishments_item import (
+        HuTerminationCertificatesDeclarationsRequestGarnishmentsItem,
+    )
+    from .hu_termination_certificates_declarations_request_termination_type import (
+        HuTerminationCertificatesDeclarationsRequestTerminationType,
+    )
+    from .hu_termination_certificates_declarations_response import HuTerminationCertificatesDeclarationsResponse
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employee import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employer import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employment import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_prior_four_quarters_item import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_ytd_summary import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary,
+    )
+    from .hu_termination_certificates_declarations_response_jarulek_igazolas import (
+        HuTerminationCertificatesDeclarationsResponseJarulekIgazolas,
+    )
+    from .hu_termination_certificates_declarations_response_jarulek_igazolas_periods_item import (
+        HuTerminationCertificatesDeclarationsResponseJarulekIgazolasPeriodsItem,
+    )
+    from .hu_termination_certificates_declarations_response_letiltasi_igazolas import (
+        HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas,
+    )
+    from .hu_termination_certificates_declarations_response_letiltasi_igazolas_items_item import (
+        HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolasItemsItem,
+    )
+    from .hu_termination_certificates_declarations_response_nav_adatlap import (
+        HuTerminationCertificatesDeclarationsResponseNavAdatlap,
+    )
+    from .hu_termination_certificates_declarations_response_szabadsag_elszamolas import (
+        HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolas,
+    )
+    from .hu_termination_certificates_declarations_response_szabadsag_elszamolas_years_item import (
+        HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItem,
+    )
+    from .hu_termination_certificates_declarations_response_szabadsag_elszamolas_years_item_source import (
+        HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItemSource,
+    )
+    from .hu_termination_certificates_declarations_response_termination_type import (
+        HuTerminationCertificatesDeclarationsResponseTerminationType,
+    )
     from .ie_b1generate_declarations_response import IeB1GenerateDeclarationsResponse
     from .ie_b1generate_declarations_response_directors_item import IeB1GenerateDeclarationsResponseDirectorsItem
     from .ie_b1generate_declarations_response_fields_item import IeB1GenerateDeclarationsResponseFieldsItem
@@ -1832,6 +1920,38 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GbVatReturnsGetDeclarationsRequestDeviceScreensItem": ".gb_vat_returns_get_declarations_request_device_screens_item",
     "GbVatReturnsGetDeclarationsRequestDeviceWindowSize": ".gb_vat_returns_get_declarations_request_device_window_size",
     "GbVatReturnsGetDeclarationsResponse": ".gb_vat_returns_get_declarations_response",
+    "HuKivaPreviewDeclarationsResponse": ".hu_kiva_preview_declarations_response",
+    "HuKivaPreviewDeclarationsResponseKind": ".hu_kiva_preview_declarations_response_kind",
+    "HuTerminationCalculateDeclarationsRequestSalaryChangesItem": ".hu_termination_calculate_declarations_request_salary_changes_item",
+    "HuTerminationCalculateDeclarationsRequestTerminationType": ".hu_termination_calculate_declarations_request_termination_type",
+    "HuTerminationCalculateDeclarationsResponse": ".hu_termination_calculate_declarations_response",
+    "HuTerminationCalculateDeclarationsResponseAdditionsItem": ".hu_termination_calculate_declarations_response_additions_item",
+    "HuTerminationCalculateDeclarationsResponseLeaveYearsItem": ".hu_termination_calculate_declarations_response_leave_years_item",
+    "HuTerminationCalculateDeclarationsResponseLeaveYearsItemSource": ".hu_termination_calculate_declarations_response_leave_years_item_source",
+    "HuTerminationCalculateDeclarationsResponsePeriodsItem": ".hu_termination_calculate_declarations_response_periods_item",
+    "HuTerminationCalculateDeclarationsResponsePeriodsItemKind": ".hu_termination_calculate_declarations_response_periods_item_kind",
+    "HuTerminationCalculateDeclarationsResponseTaxPreview": ".hu_termination_calculate_declarations_response_tax_preview",
+    "HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItem": ".hu_termination_calculate_declarations_response_tax_preview_components_item",
+    "HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItemKind": ".hu_termination_calculate_declarations_response_tax_preview_components_item_kind",
+    "HuTerminationCalculateDeclarationsResponseTerminationType": ".hu_termination_calculate_declarations_response_termination_type",
+    "HuTerminationCertificatesDeclarationsRequestGarnishmentsItem": ".hu_termination_certificates_declarations_request_garnishments_item",
+    "HuTerminationCertificatesDeclarationsRequestTerminationType": ".hu_termination_certificates_declarations_request_termination_type",
+    "HuTerminationCertificatesDeclarationsResponse": ".hu_termination_certificates_declarations_response",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employee",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employer",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employment",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_prior_four_quarters_item",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_ytd_summary",
+    "HuTerminationCertificatesDeclarationsResponseJarulekIgazolas": ".hu_termination_certificates_declarations_response_jarulek_igazolas",
+    "HuTerminationCertificatesDeclarationsResponseJarulekIgazolasPeriodsItem": ".hu_termination_certificates_declarations_response_jarulek_igazolas_periods_item",
+    "HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas": ".hu_termination_certificates_declarations_response_letiltasi_igazolas",
+    "HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolasItemsItem": ".hu_termination_certificates_declarations_response_letiltasi_igazolas_items_item",
+    "HuTerminationCertificatesDeclarationsResponseNavAdatlap": ".hu_termination_certificates_declarations_response_nav_adatlap",
+    "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolas": ".hu_termination_certificates_declarations_response_szabadsag_elszamolas",
+    "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItem": ".hu_termination_certificates_declarations_response_szabadsag_elszamolas_years_item",
+    "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItemSource": ".hu_termination_certificates_declarations_response_szabadsag_elszamolas_years_item_source",
+    "HuTerminationCertificatesDeclarationsResponseTerminationType": ".hu_termination_certificates_declarations_response_termination_type",
     "IeB1GenerateDeclarationsResponse": ".ie_b1generate_declarations_response",
     "IeB1GenerateDeclarationsResponseDirectorsItem": ".ie_b1generate_declarations_response_directors_item",
     "IeB1GenerateDeclarationsResponseFieldsItem": ".ie_b1generate_declarations_response_fields_item",
@@ -2593,6 +2713,38 @@ __all__ = [
     "GbVatReturnsGetDeclarationsRequestDeviceScreensItem",
     "GbVatReturnsGetDeclarationsRequestDeviceWindowSize",
     "GbVatReturnsGetDeclarationsResponse",
+    "HuKivaPreviewDeclarationsResponse",
+    "HuKivaPreviewDeclarationsResponseKind",
+    "HuTerminationCalculateDeclarationsRequestSalaryChangesItem",
+    "HuTerminationCalculateDeclarationsRequestTerminationType",
+    "HuTerminationCalculateDeclarationsResponse",
+    "HuTerminationCalculateDeclarationsResponseAdditionsItem",
+    "HuTerminationCalculateDeclarationsResponseLeaveYearsItem",
+    "HuTerminationCalculateDeclarationsResponseLeaveYearsItemSource",
+    "HuTerminationCalculateDeclarationsResponsePeriodsItem",
+    "HuTerminationCalculateDeclarationsResponsePeriodsItemKind",
+    "HuTerminationCalculateDeclarationsResponseTaxPreview",
+    "HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItem",
+    "HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItemKind",
+    "HuTerminationCalculateDeclarationsResponseTerminationType",
+    "HuTerminationCertificatesDeclarationsRequestGarnishmentsItem",
+    "HuTerminationCertificatesDeclarationsRequestTerminationType",
+    "HuTerminationCertificatesDeclarationsResponse",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary",
+    "HuTerminationCertificatesDeclarationsResponseJarulekIgazolas",
+    "HuTerminationCertificatesDeclarationsResponseJarulekIgazolasPeriodsItem",
+    "HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas",
+    "HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolasItemsItem",
+    "HuTerminationCertificatesDeclarationsResponseNavAdatlap",
+    "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolas",
+    "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItem",
+    "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItemSource",
+    "HuTerminationCertificatesDeclarationsResponseTerminationType",
     "IeB1GenerateDeclarationsResponse",
     "IeB1GenerateDeclarationsResponseDirectorsItem",
     "IeB1GenerateDeclarationsResponseFieldsItem",

@@ -16,6 +16,12 @@ class LinesAttendancePayrollResponseAdditionsItem(UniversalBaseModel):
         typing.Optional[str], FieldMetadata(alias="paymentType"), pydantic.Field(alias="paymentType")
     ] = None
     hours: typing.Optional[str] = None
+    period_from: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="periodFrom"), pydantic.Field(alias="periodFrom")
+    ] = None
+    period_to: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="periodTo"), pydantic.Field(alias="periodTo")
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

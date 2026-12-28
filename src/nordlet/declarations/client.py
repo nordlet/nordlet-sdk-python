@@ -124,6 +124,21 @@ from .types.gb_vat_payments_list_declarations_response import GbVatPaymentsListD
 from .types.gb_vat_penalties_get_declarations_request_device import GbVatPenaltiesGetDeclarationsRequestDevice
 from .types.gb_vat_returns_get_declarations_request_device import GbVatReturnsGetDeclarationsRequestDevice
 from .types.gb_vat_returns_get_declarations_response import GbVatReturnsGetDeclarationsResponse
+from .types.hu_kiva_preview_declarations_response import HuKivaPreviewDeclarationsResponse
+from .types.hu_termination_calculate_declarations_request_salary_changes_item import (
+    HuTerminationCalculateDeclarationsRequestSalaryChangesItem,
+)
+from .types.hu_termination_calculate_declarations_request_termination_type import (
+    HuTerminationCalculateDeclarationsRequestTerminationType,
+)
+from .types.hu_termination_calculate_declarations_response import HuTerminationCalculateDeclarationsResponse
+from .types.hu_termination_certificates_declarations_request_garnishments_item import (
+    HuTerminationCertificatesDeclarationsRequestGarnishmentsItem,
+)
+from .types.hu_termination_certificates_declarations_request_termination_type import (
+    HuTerminationCertificatesDeclarationsRequestTerminationType,
+)
+from .types.hu_termination_certificates_declarations_response import HuTerminationCertificatesDeclarationsResponse
 from .types.ie_b1generate_declarations_response import IeB1GenerateDeclarationsResponse
 from .types.ie_ct1generate_declarations_response import IeCt1GenerateDeclarationsResponse
 from .types.ie_rtd_generate_declarations_response import IeRtdGenerateDeclarationsResponse
@@ -3292,6 +3307,207 @@ class DeclarationsClient:
         client.declarations.es_verifactu_declaracion_responsable()
         """
         _response = self._raw_client.es_verifactu_declaracion_responsable(request_options=request_options)
+        return _response.data
+
+    def hu_termination_calculate(
+        self,
+        *,
+        employee_id: str,
+        termination_date: dt.date,
+        pay_date: dt.date,
+        termination_type: typing.Optional[HuTerminationCalculateDeclarationsRequestTerminationType] = OMIT,
+        notice_date: typing.Optional[dt.date] = OMIT,
+        release_from: typing.Optional[dt.date] = OMIT,
+        salary_changes: typing.Optional[
+            typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem]
+        ] = OMIT,
+        children_under16: typing.Optional[int] = OMIT,
+        disabled_children: typing.Optional[int] = OMIT,
+        severance_months: typing.Optional[int] = OMIT,
+        include_worked_period: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HuTerminationCalculateDeclarationsResponse:
+        """
+        Calculates a Hungarian termination payroll settlement (Mt. 69-70. §, 77. §, 115-125. §, 136. § (3), 148-151. §): splits worked days and release-from-work-duties periods (felmentési idő) across calendar months and scheduled base-salary changes (e.g. a 1 January raise during a December-to-January notice period), adds the 6-month wage-supplement daily average, pro-rates unused annual leave for every open year and values it at the exit távolléti díj, computes statutory severance when applicable, and returns both a full tax preview on `payDate` (SZJA, TB, szocho or KIVA) and ready-to-pass `gross` + period-tagged `additions` (`periodFrom`/`periodTo`) for `payroll/runs/create` so the monthly 2608/2708 filing automatically splits 2608M-08 and 2608M-09-02 across insurance periods.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : dt.date
+
+        pay_date : dt.date
+
+        termination_type : typing.Optional[HuTerminationCalculateDeclarationsRequestTerminationType]
+
+        notice_date : typing.Optional[dt.date]
+
+        release_from : typing.Optional[dt.date]
+
+        salary_changes : typing.Optional[typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem]]
+
+        children_under16 : typing.Optional[int]
+
+        disabled_children : typing.Optional[int]
+
+        severance_months : typing.Optional[int]
+
+        include_worked_period : typing.Optional[bool]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HuTerminationCalculateDeclarationsResponse
+            Default Response
+
+        Examples
+        --------
+        import datetime
+
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.declarations.hu_termination_calculate(
+            employee_id="employeeId",
+            termination_date=datetime.date.fromisoformat(
+                "2026-07-01",
+            ),
+            pay_date=datetime.date.fromisoformat(
+                "2026-07-01",
+            ),
+        )
+        """
+        _response = self._raw_client.hu_termination_calculate(
+            employee_id=employee_id,
+            termination_date=termination_date,
+            pay_date=pay_date,
+            termination_type=termination_type,
+            notice_date=notice_date,
+            release_from=release_from,
+            salary_changes=salary_changes,
+            children_under16=children_under16,
+            disabled_children=disabled_children,
+            severance_months=severance_months,
+            include_worked_period=include_worked_period,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def hu_termination_certificates(
+        self,
+        *,
+        employee_id: str,
+        termination_date: typing.Optional[dt.date] = OMIT,
+        termination_type: typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType] = OMIT,
+        tax_year: typing.Optional[int] = OMIT,
+        children_under16: typing.Optional[int] = OMIT,
+        disabled_children: typing.Optional[int] = OMIT,
+        paternity_leave_days: typing.Optional[int] = OMIT,
+        parental_leave_days: typing.Optional[int] = OMIT,
+        unpaid_leave_over30days: typing.Optional[int] = OMIT,
+        garnishments: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]
+        ] = OMIT,
+        include_html: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HuTerminationCertificatesDeclarationsResponse:
+        """
+        Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : typing.Optional[dt.date]
+
+        termination_type : typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType]
+
+        tax_year : typing.Optional[int]
+
+        children_under16 : typing.Optional[int]
+
+        disabled_children : typing.Optional[int]
+
+        paternity_leave_days : typing.Optional[int]
+
+        parental_leave_days : typing.Optional[int]
+
+        unpaid_leave_over30days : typing.Optional[int]
+
+        garnishments : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]]
+
+        include_html : typing.Optional[bool]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HuTerminationCertificatesDeclarationsResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.declarations.hu_termination_certificates(
+            employee_id="employeeId",
+        )
+        """
+        _response = self._raw_client.hu_termination_certificates(
+            employee_id=employee_id,
+            termination_date=termination_date,
+            termination_type=termination_type,
+            tax_year=tax_year,
+            children_under16=children_under16,
+            disabled_children=disabled_children,
+            paternity_leave_days=paternity_leave_days,
+            parental_leave_days=parental_leave_days,
+            unpaid_leave_over30days=unpaid_leave_over30days,
+            garnishments=garnishments,
+            include_html=include_html,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def hu_kiva_preview(
+        self, *, period: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HuKivaPreviewDeclarationsResponse:
+        """
+        Previews Hungarian KIVA (kisvállalati adó, Katv., 10% rate) figures for either a quarterly advance (`YYYY-Q1`..`YYYY-Q4`) or an annual settlement (`YYYY`) before generating the `26KIVA` ÁNYK XML via `declarations/calendar/submit`.
+
+        Parameters
+        ----------
+        period : str
+            Quarterly advance period (e.g. `2026-Q4`) or annual tax year (`2026`)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HuKivaPreviewDeclarationsResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.declarations.hu_kiva_preview(
+            period="period",
+        )
+        """
+        _response = self._raw_client.hu_kiva_preview(period=period, request_options=request_options)
         return _response.data
 
     def ie_ct1generate(
@@ -9988,6 +10204,230 @@ class AsyncDeclarationsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.es_verifactu_declaracion_responsable(request_options=request_options)
+        return _response.data
+
+    async def hu_termination_calculate(
+        self,
+        *,
+        employee_id: str,
+        termination_date: dt.date,
+        pay_date: dt.date,
+        termination_type: typing.Optional[HuTerminationCalculateDeclarationsRequestTerminationType] = OMIT,
+        notice_date: typing.Optional[dt.date] = OMIT,
+        release_from: typing.Optional[dt.date] = OMIT,
+        salary_changes: typing.Optional[
+            typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem]
+        ] = OMIT,
+        children_under16: typing.Optional[int] = OMIT,
+        disabled_children: typing.Optional[int] = OMIT,
+        severance_months: typing.Optional[int] = OMIT,
+        include_worked_period: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HuTerminationCalculateDeclarationsResponse:
+        """
+        Calculates a Hungarian termination payroll settlement (Mt. 69-70. §, 77. §, 115-125. §, 136. § (3), 148-151. §): splits worked days and release-from-work-duties periods (felmentési idő) across calendar months and scheduled base-salary changes (e.g. a 1 January raise during a December-to-January notice period), adds the 6-month wage-supplement daily average, pro-rates unused annual leave for every open year and values it at the exit távolléti díj, computes statutory severance when applicable, and returns both a full tax preview on `payDate` (SZJA, TB, szocho or KIVA) and ready-to-pass `gross` + period-tagged `additions` (`periodFrom`/`periodTo`) for `payroll/runs/create` so the monthly 2608/2708 filing automatically splits 2608M-08 and 2608M-09-02 across insurance periods.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : dt.date
+
+        pay_date : dt.date
+
+        termination_type : typing.Optional[HuTerminationCalculateDeclarationsRequestTerminationType]
+
+        notice_date : typing.Optional[dt.date]
+
+        release_from : typing.Optional[dt.date]
+
+        salary_changes : typing.Optional[typing.Sequence[HuTerminationCalculateDeclarationsRequestSalaryChangesItem]]
+
+        children_under16 : typing.Optional[int]
+
+        disabled_children : typing.Optional[int]
+
+        severance_months : typing.Optional[int]
+
+        include_worked_period : typing.Optional[bool]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HuTerminationCalculateDeclarationsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+        import datetime
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.declarations.hu_termination_calculate(
+                employee_id="employeeId",
+                termination_date=datetime.date.fromisoformat(
+                    "2026-07-01",
+                ),
+                pay_date=datetime.date.fromisoformat(
+                    "2026-07-01",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.hu_termination_calculate(
+            employee_id=employee_id,
+            termination_date=termination_date,
+            pay_date=pay_date,
+            termination_type=termination_type,
+            notice_date=notice_date,
+            release_from=release_from,
+            salary_changes=salary_changes,
+            children_under16=children_under16,
+            disabled_children=disabled_children,
+            severance_months=severance_months,
+            include_worked_period=include_worked_period,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def hu_termination_certificates(
+        self,
+        *,
+        employee_id: str,
+        termination_date: typing.Optional[dt.date] = OMIT,
+        termination_type: typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType] = OMIT,
+        tax_year: typing.Optional[int] = OMIT,
+        children_under16: typing.Optional[int] = OMIT,
+        disabled_children: typing.Optional[int] = OMIT,
+        paternity_leave_days: typing.Optional[int] = OMIT,
+        parental_leave_days: typing.Optional[int] = OMIT,
+        unpaid_leave_over30days: typing.Optional[int] = OMIT,
+        garnishments: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]
+        ] = OMIT,
+        include_html: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HuTerminationCertificatesDeclarationsResponse:
+        """
+        Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : typing.Optional[dt.date]
+
+        termination_type : typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType]
+
+        tax_year : typing.Optional[int]
+
+        children_under16 : typing.Optional[int]
+
+        disabled_children : typing.Optional[int]
+
+        paternity_leave_days : typing.Optional[int]
+
+        parental_leave_days : typing.Optional[int]
+
+        unpaid_leave_over30days : typing.Optional[int]
+
+        garnishments : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]]
+
+        include_html : typing.Optional[bool]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HuTerminationCertificatesDeclarationsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.declarations.hu_termination_certificates(
+                employee_id="employeeId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.hu_termination_certificates(
+            employee_id=employee_id,
+            termination_date=termination_date,
+            termination_type=termination_type,
+            tax_year=tax_year,
+            children_under16=children_under16,
+            disabled_children=disabled_children,
+            paternity_leave_days=paternity_leave_days,
+            parental_leave_days=parental_leave_days,
+            unpaid_leave_over30days=unpaid_leave_over30days,
+            garnishments=garnishments,
+            include_html=include_html,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def hu_kiva_preview(
+        self, *, period: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HuKivaPreviewDeclarationsResponse:
+        """
+        Previews Hungarian KIVA (kisvállalati adó, Katv., 10% rate) figures for either a quarterly advance (`YYYY-Q1`..`YYYY-Q4`) or an annual settlement (`YYYY`) before generating the `26KIVA` ÁNYK XML via `declarations/calendar/submit`.
+
+        Parameters
+        ----------
+        period : str
+            Quarterly advance period (e.g. `2026-Q4`) or annual tax year (`2026`)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HuKivaPreviewDeclarationsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.declarations.hu_kiva_preview(
+                period="period",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.hu_kiva_preview(period=period, request_options=request_options)
         return _response.data
 
     async def ie_ct1generate(
