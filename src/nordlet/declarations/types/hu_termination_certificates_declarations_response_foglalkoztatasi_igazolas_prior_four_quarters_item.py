@@ -14,7 +14,7 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorF
         str, FieldMetadata(alias="contributionBase"), pydantic.Field(alias="contributionBase")
     ]
     insured_months: typing_extensions.Annotated[
-        int, FieldMetadata(alias="insuredMonths"), pydantic.Field(alias="insuredMonths")
+        float, FieldMetadata(alias="insuredMonths"), pydantic.Field(alias="insuredMonths")
     ]
 
     if IS_PYDANTIC_V2:

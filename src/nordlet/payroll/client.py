@@ -28,6 +28,7 @@ from .types.runs_list_payroll_response import RunsListPayrollResponse
 from .types.runs_reverse_payroll_response import RunsReversePayrollResponse
 from .types.schedules_create_payroll_response import SchedulesCreatePayrollResponse
 from .types.schedules_list_payroll_response import SchedulesListPayrollResponse
+from .types.terminations_calculate_payroll_response import TerminationsCalculatePayrollResponse
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -694,6 +695,93 @@ class PayrollClient:
             bank_account_id=bank_account_id,
             execution_date=execution_date,
             locale=locale,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def terminations_calculate(
+        self,
+        *,
+        employee_id: str,
+        termination_date: dt.date,
+        unused_leave_days: typing.Optional[str] = OMIT,
+        leave_divisor_days: typing.Optional[str] = OMIT,
+        severance_amount: typing.Optional[str] = OMIT,
+        unworked_notice_days: typing.Optional[int] = OMIT,
+        pay_period_days: typing.Optional[int] = OMIT,
+        statutory_redundancy_pay: typing.Optional[str] = OMIT,
+        years_of_service: typing.Optional[str] = OMIT,
+        prior_year_holiday_base: typing.Optional[str] = OMIT,
+        current_year_holiday_base: typing.Optional[str] = OMIT,
+        ytd_social_security_wages: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> TerminationsCalculatePayrollResponse:
+        """
+        Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing & exit certificate deadlines) for any supported Nordlet country.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : dt.date
+
+        unused_leave_days : typing.Optional[str]
+
+        leave_divisor_days : typing.Optional[str]
+
+        severance_amount : typing.Optional[str]
+
+        unworked_notice_days : typing.Optional[int]
+
+        pay_period_days : typing.Optional[int]
+
+        statutory_redundancy_pay : typing.Optional[str]
+
+        years_of_service : typing.Optional[str]
+
+        prior_year_holiday_base : typing.Optional[str]
+
+        current_year_holiday_base : typing.Optional[str]
+
+        ytd_social_security_wages : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TerminationsCalculatePayrollResponse
+            Default Response
+
+        Examples
+        --------
+        import datetime
+
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.payroll.terminations_calculate(
+            employee_id="employeeId",
+            termination_date=datetime.date.fromisoformat(
+                "2026-07-01",
+            ),
+        )
+        """
+        _response = self._raw_client.terminations_calculate(
+            employee_id=employee_id,
+            termination_date=termination_date,
+            unused_leave_days=unused_leave_days,
+            leave_divisor_days=leave_divisor_days,
+            severance_amount=severance_amount,
+            unworked_notice_days=unworked_notice_days,
+            pay_period_days=pay_period_days,
+            statutory_redundancy_pay=statutory_redundancy_pay,
+            years_of_service=years_of_service,
+            prior_year_holiday_base=prior_year_holiday_base,
+            current_year_holiday_base=current_year_holiday_base,
+            ytd_social_security_wages=ytd_social_security_wages,
             request_options=request_options,
         )
         return _response.data
@@ -1481,6 +1569,100 @@ class AsyncPayrollClient:
             bank_account_id=bank_account_id,
             execution_date=execution_date,
             locale=locale,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def terminations_calculate(
+        self,
+        *,
+        employee_id: str,
+        termination_date: dt.date,
+        unused_leave_days: typing.Optional[str] = OMIT,
+        leave_divisor_days: typing.Optional[str] = OMIT,
+        severance_amount: typing.Optional[str] = OMIT,
+        unworked_notice_days: typing.Optional[int] = OMIT,
+        pay_period_days: typing.Optional[int] = OMIT,
+        statutory_redundancy_pay: typing.Optional[str] = OMIT,
+        years_of_service: typing.Optional[str] = OMIT,
+        prior_year_holiday_base: typing.Optional[str] = OMIT,
+        current_year_holiday_base: typing.Optional[str] = OMIT,
+        ytd_social_security_wages: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> TerminationsCalculatePayrollResponse:
+        """
+        Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing & exit certificate deadlines) for any supported Nordlet country.
+
+        Parameters
+        ----------
+        employee_id : str
+
+        termination_date : dt.date
+
+        unused_leave_days : typing.Optional[str]
+
+        leave_divisor_days : typing.Optional[str]
+
+        severance_amount : typing.Optional[str]
+
+        unworked_notice_days : typing.Optional[int]
+
+        pay_period_days : typing.Optional[int]
+
+        statutory_redundancy_pay : typing.Optional[str]
+
+        years_of_service : typing.Optional[str]
+
+        prior_year_holiday_base : typing.Optional[str]
+
+        current_year_holiday_base : typing.Optional[str]
+
+        ytd_social_security_wages : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TerminationsCalculatePayrollResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+        import datetime
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.payroll.terminations_calculate(
+                employee_id="employeeId",
+                termination_date=datetime.date.fromisoformat(
+                    "2026-07-01",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.terminations_calculate(
+            employee_id=employee_id,
+            termination_date=termination_date,
+            unused_leave_days=unused_leave_days,
+            leave_divisor_days=leave_divisor_days,
+            severance_amount=severance_amount,
+            unworked_notice_days=unworked_notice_days,
+            pay_period_days=pay_period_days,
+            statutory_redundancy_pay=statutory_redundancy_pay,
+            years_of_service=years_of_service,
+            prior_year_holiday_base=prior_year_holiday_base,
+            current_year_holiday_base=current_year_holiday_base,
+            ytd_social_security_wages=ytd_social_security_wages,
             request_options=request_options,
         )
         return _response.data

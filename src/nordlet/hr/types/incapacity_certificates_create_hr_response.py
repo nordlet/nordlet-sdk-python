@@ -16,8 +16,21 @@ class IncapacityCertificatesCreateHrResponse(UniversalBaseModel):
     number: str
     from_date: typing_extensions.Annotated[dt.date, FieldMetadata(alias="fromDate"), pydantic.Field(alias="fromDate")]
     to_date: typing_extensions.Annotated[dt.date, FieldMetadata(alias="toDate"), pydantic.Field(alias="toDate")]
+    type: typing.Optional[str] = None
     reason: typing.Optional[str] = None
     notes: typing.Optional[str] = None
+    reference_base_override: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="referenceBaseOverride"),
+        pydantic.Field(alias="referenceBaseOverride"),
+    ] = None
+    subrogation: bool
+    state_benefit_amount: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="stateBenefitAmount"), pydantic.Field(alias="stateBenefitAmount")
+    ] = None
+    prior_linked_cert_id: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="priorLinkedCertId"), pydantic.Field(alias="priorLinkedCertId")
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

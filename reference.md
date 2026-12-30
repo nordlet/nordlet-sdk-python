@@ -43797,6 +43797,69 @@ client.hr.leave_balances_list()
 </dl>
 </details>
 
+<details><summary><code>client.hr.<a href="src/nordlet/hr/client.py">incapacity_certificates_types</a>() -> IncapacityCertificatesTypesHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from nordlet import Nordlet
+from nordlet.environment import NordletEnvironment
+
+client = Nordlet(
+    token="<token>",
+    environment=NordletEnvironment.PRODUCTION,
+)
+
+client.hr.incapacity_certificates_types()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.hr.<a href="src/nordlet/hr/client.py">incapacity_certificates_create</a>(...) -> IncapacityCertificatesCreateHrResponse</code></summary>
 <dl>
 <dd>
@@ -43809,7 +43872,7 @@ client.hr.leave_balances_list()
 <dl>
 <dd>
 
-Records a sick-leave certificate of an employee. Answers 422 when `toDate` is before `fromDate`. `payroll/runs/create` warns when a certificate covers working days of a month that has no timesheet.
+Records a typed incapacity or absence certificate of an employee. Pass `type` from `hr/incapacity-certificates/types` so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; `reason` is an optional human-readable note. Answers 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
 </dd>
 </dl>
 </dd>
@@ -43894,6 +43957,14 @@ client.hr.incapacity_certificates_create(
 <dl>
 <dd>
 
+**type:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **reason:** `typing.Optional[str]` 
     
 </dd>
@@ -43903,6 +43974,272 @@ client.hr.incapacity_certificates_create(
 <dd>
 
 **notes:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reference_base_override:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subrogation:** `typing.Optional[bool]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**state_benefit_amount:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prior_linked_cert_id:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.hr.<a href="src/nordlet/hr/client.py">incapacity_certificates_update</a>(...) -> IncapacityCertificatesUpdateHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an existing incapacity certificate (for example to set its `type` from `hr/incapacity-certificates/types` or adjust its dates). Answers 404 when not found and 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from nordlet import Nordlet
+from nordlet.environment import NordletEnvironment
+
+client = Nordlet(
+    token="<token>",
+    environment=NordletEnvironment.PRODUCTION,
+)
+
+client.hr.incapacity_certificates_update(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**series:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**number:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from_date:** `typing.Optional[datetime.date]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to_date:** `typing.Optional[datetime.date]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notes:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reference_base_override:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subrogation:** `typing.Optional[bool]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**state_benefit_amount:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prior_linked_cert_id:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.hr.<a href="src/nordlet/hr/client.py">incapacity_certificates_delete</a>(...) -> IncapacityCertificatesDeleteHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an incapacity certificate.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from nordlet import Nordlet
+from nordlet.environment import NordletEnvironment
+
+client = Nordlet(
+    token="<token>",
+    environment=NordletEnvironment.PRODUCTION,
+)
+
+client.hr.incapacity_certificates_delete(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` 
     
 </dd>
 </dl>
@@ -43934,7 +44271,7 @@ client.hr.incapacity_certificates_create(
 <dl>
 <dd>
 
-Lists incapacity certificates; filterable by `employeeId` and `number`, sortable by `fromDate` and `number`.
+Lists incapacity certificates; filterable by `employeeId`, `number` and `type`, sortable by `fromDate` and `number`.
 </dd>
 </dl>
 </dd>
@@ -47953,6 +48290,169 @@ client.payroll.payments_export(
 <dd>
 
 **locale:** `typing.Optional[PaymentsExportPayrollRequestLocale]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payroll.<a href="src/nordlet/payroll/client.py">terminations_calculate</a>(...) -> TerminationsCalculatePayrollResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing & exit certificate deadlines) for any supported Nordlet country.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from nordlet import Nordlet
+from nordlet.environment import NordletEnvironment
+import datetime
+
+client = Nordlet(
+    token="<token>",
+    environment=NordletEnvironment.PRODUCTION,
+)
+
+client.payroll.terminations_calculate(
+    employee_id="employeeId",
+    termination_date=datetime.date.fromisoformat("2026-07-01"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**employee_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**termination_date:** `datetime.date` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unused_leave_days:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**leave_divisor_days:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**severance_amount:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unworked_notice_days:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pay_period_days:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**statutory_redundancy_pay:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**years_of_service:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prior_year_holiday_base:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**current_year_holiday_base:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ytd_social_security_wages:** `typing.Optional[str]` 
     
 </dd>
 </dl>
@@ -73280,7 +73780,7 @@ client.account.companies_context()
 <dl>
 <dd>
 
-Change the profile of the active company; owners and admins may call it. Only the fields sent are changed, and the nullable ones can be sent as null to clear them. `logo` stores a base64-encoded image as a file of the company and sets `logoFileId`. The country, base currency, sandbox flag and cash-basis flag are fixed at creation. Refused with 422 when, with the stored values, the company would have both `fiscalYearEndDay` and `fiscalYearWeekday`, or `fiscalYearWeekday` without `fiscalYearWeekRule`. `identifiers` replaces the stored set; an entry that is not an identifier of a company in the company's country or does not have its format is refused with 422. An API key changes the company named in the `x-nordlet-company` header, needs the `account:write` scope and the owner or admin role there, and may send only `code`, `vatCode`, `smeExemptionNumber`, `identifiers`, `legalForm`, `registryName`, `incorporatedOn`, `shareCapital`, `address`, `email`, `phone`, `accountsKeptBy`, `bookkeeperName`, `auditorName`, `auditorRegistrationNumber`, `auditRequired`; any other field is refused with 403.
+Change the profile of the active company; owners and admins may call it. Only the fields sent are changed, and the nullable ones can be sent as null to clear them. `logo` stores a base64-encoded image as a file of the company and sets `logoFileId`. The country, base currency, sandbox flag and cash-basis flag are fixed at creation. Refused with 422 when, with the stored values, the company would have both `fiscalYearEndDay` and `fiscalYearWeekday`, or `fiscalYearWeekday` without `fiscalYearWeekRule`. `identifiers` replaces the stored set; an entry that is not an identifier of a company in the company's country or does not have its format is refused with 422. An API key changes the company named in the `x-nordlet-company` header, needs the `account:admin` scope and the owner or admin role there, and may send only `code`, `vatCode`, `smeExemptionNumber`, `identifiers`, `filingOptions`, `legalForm`, `registryName`, `incorporatedOn`, `shareCapital`, `address`, `email`, `phone`, `accountsKeptBy`, `bookkeeperName`, `auditorName`, `auditorRegistrationNumber`, `auditRequired`; any other field is refused with 403.
 </dd>
 </dl>
 </dd>

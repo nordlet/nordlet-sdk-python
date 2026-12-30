@@ -94,6 +94,17 @@ if typing.TYPE_CHECKING:
     from .schedules_create_payroll_response import SchedulesCreatePayrollResponse
     from .schedules_list_payroll_response import SchedulesListPayrollResponse
     from .schedules_list_payroll_response_rows_item import SchedulesListPayrollResponseRowsItem
+    from .terminations_calculate_payroll_response import TerminationsCalculatePayrollResponse
+    from .terminations_calculate_payroll_response_exit_filing import TerminationsCalculatePayrollResponseExitFiling
+    from .terminations_calculate_payroll_response_exit_filing_deadline_unit import (
+        TerminationsCalculatePayrollResponseExitFilingDeadlineUnit,
+    )
+    from .terminations_calculate_payroll_response_exit_filing_payload import (
+        TerminationsCalculatePayrollResponseExitFilingPayload,
+    )
+    from .terminations_calculate_payroll_response_exit_filing_payload_format import (
+        TerminationsCalculatePayrollResponseExitFilingPayloadFormat,
+    )
 _dynamic_imports: typing.Dict[str, str] = {
     "CalcPayrollRequestPaymentsItem": ".calc_payroll_request_payments_item",
     "CalcPayrollResponse": ".calc_payroll_response",
@@ -165,6 +176,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SchedulesCreatePayrollResponse": ".schedules_create_payroll_response",
     "SchedulesListPayrollResponse": ".schedules_list_payroll_response",
     "SchedulesListPayrollResponseRowsItem": ".schedules_list_payroll_response_rows_item",
+    "TerminationsCalculatePayrollResponse": ".terminations_calculate_payroll_response",
+    "TerminationsCalculatePayrollResponseExitFiling": ".terminations_calculate_payroll_response_exit_filing",
+    "TerminationsCalculatePayrollResponseExitFilingDeadlineUnit": ".terminations_calculate_payroll_response_exit_filing_deadline_unit",
+    "TerminationsCalculatePayrollResponseExitFilingPayload": ".terminations_calculate_payroll_response_exit_filing_payload",
+    "TerminationsCalculatePayrollResponseExitFilingPayloadFormat": ".terminations_calculate_payroll_response_exit_filing_payload_format",
 }
 
 
@@ -260,4 +276,9 @@ __all__ = [
     "SchedulesCreatePayrollResponse",
     "SchedulesListPayrollResponse",
     "SchedulesListPayrollResponseRowsItem",
+    "TerminationsCalculatePayrollResponse",
+    "TerminationsCalculatePayrollResponseExitFiling",
+    "TerminationsCalculatePayrollResponseExitFilingDeadlineUnit",
+    "TerminationsCalculatePayrollResponseExitFilingPayload",
+    "TerminationsCalculatePayrollResponseExitFilingPayloadFormat",
 ]

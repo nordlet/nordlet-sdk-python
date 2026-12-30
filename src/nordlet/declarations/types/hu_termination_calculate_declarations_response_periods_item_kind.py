@@ -3,5 +3,5 @@
 import typing
 
 HuTerminationCalculateDeclarationsResponsePeriodsItemKind = typing.Union[
-    typing.Literal["worked", "release"], typing.Any
+    typing.Literal["worked", "sick_employer", "release"], typing.Any
 ]

@@ -77,6 +77,11 @@ if typing.TYPE_CHECKING:
         SchedulesCreatePayrollResponse,
         SchedulesListPayrollResponse,
         SchedulesListPayrollResponseRowsItem,
+        TerminationsCalculatePayrollResponse,
+        TerminationsCalculatePayrollResponseExitFiling,
+        TerminationsCalculatePayrollResponseExitFilingDeadlineUnit,
+        TerminationsCalculatePayrollResponseExitFilingPayload,
+        TerminationsCalculatePayrollResponseExitFilingPayloadFormat,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "CalcPayrollRequestPaymentsItem": ".types",
@@ -149,6 +154,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SchedulesCreatePayrollResponse": ".types",
     "SchedulesListPayrollResponse": ".types",
     "SchedulesListPayrollResponseRowsItem": ".types",
+    "TerminationsCalculatePayrollResponse": ".types",
+    "TerminationsCalculatePayrollResponseExitFiling": ".types",
+    "TerminationsCalculatePayrollResponseExitFilingDeadlineUnit": ".types",
+    "TerminationsCalculatePayrollResponseExitFilingPayload": ".types",
+    "TerminationsCalculatePayrollResponseExitFilingPayloadFormat": ".types",
 }
 
 
@@ -244,4 +254,9 @@ __all__ = [
     "SchedulesCreatePayrollResponse",
     "SchedulesListPayrollResponse",
     "SchedulesListPayrollResponseRowsItem",
+    "TerminationsCalculatePayrollResponse",
+    "TerminationsCalculatePayrollResponseExitFiling",
+    "TerminationsCalculatePayrollResponseExitFilingDeadlineUnit",
+    "TerminationsCalculatePayrollResponseExitFilingPayload",
+    "TerminationsCalculatePayrollResponseExitFilingPayloadFormat",
 ]

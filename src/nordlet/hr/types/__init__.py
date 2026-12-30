@@ -116,6 +116,7 @@ if typing.TYPE_CHECKING:
     from .employees_update_hr_response_bank_account_type import EmployeesUpdateHrResponseBankAccountType
     from .employees_update_hr_response_status import EmployeesUpdateHrResponseStatus
     from .incapacity_certificates_create_hr_response import IncapacityCertificatesCreateHrResponse
+    from .incapacity_certificates_delete_hr_response import IncapacityCertificatesDeleteHrResponse
     from .incapacity_certificates_list_hr_request_filter_item import IncapacityCertificatesListHrRequestFilterItem
     from .incapacity_certificates_list_hr_request_filter_item_op import IncapacityCertificatesListHrRequestFilterItemOp
     from .incapacity_certificates_list_hr_request_filter_item_value import (
@@ -128,6 +129,9 @@ if typing.TYPE_CHECKING:
     from .incapacity_certificates_list_hr_request_sort_item_dir import IncapacityCertificatesListHrRequestSortItemDir
     from .incapacity_certificates_list_hr_response import IncapacityCertificatesListHrResponse
     from .incapacity_certificates_list_hr_response_rows_item import IncapacityCertificatesListHrResponseRowsItem
+    from .incapacity_certificates_types_hr_response import IncapacityCertificatesTypesHrResponse
+    from .incapacity_certificates_types_hr_response_types_item import IncapacityCertificatesTypesHrResponseTypesItem
+    from .incapacity_certificates_update_hr_response import IncapacityCertificatesUpdateHrResponse
     from .leave_balances_list_hr_response import LeaveBalancesListHrResponse
     from .leave_balances_list_hr_response_rows_item import LeaveBalancesListHrResponseRowsItem
     from .leave_balances_set_hr_response import LeaveBalancesSetHrResponse
@@ -281,6 +285,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EmployeesUpdateHrResponseBankAccountType": ".employees_update_hr_response_bank_account_type",
     "EmployeesUpdateHrResponseStatus": ".employees_update_hr_response_status",
     "IncapacityCertificatesCreateHrResponse": ".incapacity_certificates_create_hr_response",
+    "IncapacityCertificatesDeleteHrResponse": ".incapacity_certificates_delete_hr_response",
     "IncapacityCertificatesListHrRequestFilterItem": ".incapacity_certificates_list_hr_request_filter_item",
     "IncapacityCertificatesListHrRequestFilterItemOp": ".incapacity_certificates_list_hr_request_filter_item_op",
     "IncapacityCertificatesListHrRequestFilterItemValue": ".incapacity_certificates_list_hr_request_filter_item_value",
@@ -289,6 +294,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IncapacityCertificatesListHrRequestSortItemDir": ".incapacity_certificates_list_hr_request_sort_item_dir",
     "IncapacityCertificatesListHrResponse": ".incapacity_certificates_list_hr_response",
     "IncapacityCertificatesListHrResponseRowsItem": ".incapacity_certificates_list_hr_response_rows_item",
+    "IncapacityCertificatesTypesHrResponse": ".incapacity_certificates_types_hr_response",
+    "IncapacityCertificatesTypesHrResponseTypesItem": ".incapacity_certificates_types_hr_response_types_item",
+    "IncapacityCertificatesUpdateHrResponse": ".incapacity_certificates_update_hr_response",
     "LeaveBalancesListHrResponse": ".leave_balances_list_hr_response",
     "LeaveBalancesListHrResponseRowsItem": ".leave_balances_list_hr_response_rows_item",
     "LeaveBalancesSetHrResponse": ".leave_balances_set_hr_response",
@@ -462,6 +470,7 @@ __all__ = [
     "EmployeesUpdateHrResponseBankAccountType",
     "EmployeesUpdateHrResponseStatus",
     "IncapacityCertificatesCreateHrResponse",
+    "IncapacityCertificatesDeleteHrResponse",
     "IncapacityCertificatesListHrRequestFilterItem",
     "IncapacityCertificatesListHrRequestFilterItemOp",
     "IncapacityCertificatesListHrRequestFilterItemValue",
@@ -470,6 +479,9 @@ __all__ = [
     "IncapacityCertificatesListHrRequestSortItemDir",
     "IncapacityCertificatesListHrResponse",
     "IncapacityCertificatesListHrResponseRowsItem",
+    "IncapacityCertificatesTypesHrResponse",
+    "IncapacityCertificatesTypesHrResponseTypesItem",
+    "IncapacityCertificatesUpdateHrResponse",
     "LeaveBalancesListHrResponse",
     "LeaveBalancesListHrResponseRowsItem",
     "LeaveBalancesSetHrResponse",

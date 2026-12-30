@@ -47,9 +47,12 @@ from .types.employees_update_hr_request_bank_account_type import EmployeesUpdate
 from .types.employees_update_hr_request_status import EmployeesUpdateHrRequestStatus
 from .types.employees_update_hr_response import EmployeesUpdateHrResponse
 from .types.incapacity_certificates_create_hr_response import IncapacityCertificatesCreateHrResponse
+from .types.incapacity_certificates_delete_hr_response import IncapacityCertificatesDeleteHrResponse
 from .types.incapacity_certificates_list_hr_request_filter_item import IncapacityCertificatesListHrRequestFilterItem
 from .types.incapacity_certificates_list_hr_request_sort_item import IncapacityCertificatesListHrRequestSortItem
 from .types.incapacity_certificates_list_hr_response import IncapacityCertificatesListHrResponse
+from .types.incapacity_certificates_types_hr_response import IncapacityCertificatesTypesHrResponse
+from .types.incapacity_certificates_update_hr_response import IncapacityCertificatesUpdateHrResponse
 from .types.leave_balances_list_hr_response import LeaveBalancesListHrResponse
 from .types.leave_balances_set_hr_response import LeaveBalancesSetHrResponse
 from .types.per_diem_rates_create_hr_response import PerDiemRatesCreateHrResponse
@@ -936,6 +939,34 @@ class HrClient:
         )
         return _response.data
 
+    def incapacity_certificates_types(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> IncapacityCertificatesTypesHrResponse:
+        """
+        Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        IncapacityCertificatesTypesHrResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.hr.incapacity_certificates_types()
+        """
+        _response = self._raw_client.incapacity_certificates_types(request_options=request_options)
+        return _response.data
+
     def incapacity_certificates_create(
         self,
         *,
@@ -944,12 +975,17 @@ class HrClient:
         from_date: dt.date,
         to_date: dt.date,
         series: typing.Optional[str] = OMIT,
+        type: typing.Optional[str] = OMIT,
         reason: typing.Optional[str] = OMIT,
         notes: typing.Optional[str] = OMIT,
+        reference_base_override: typing.Optional[str] = OMIT,
+        subrogation: typing.Optional[bool] = OMIT,
+        state_benefit_amount: typing.Optional[str] = OMIT,
+        prior_linked_cert_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> IncapacityCertificatesCreateHrResponse:
         """
-        Records a sick-leave certificate of an employee. Answers 422 when `toDate` is before `fromDate`. `payroll/runs/create` warns when a certificate covers working days of a month that has no timesheet.
+        Records a typed incapacity or absence certificate of an employee. Pass `type` from `hr/incapacity-certificates/types` so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; `reason` is an optional human-readable note. Answers 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
 
         Parameters
         ----------
@@ -963,9 +999,19 @@ class HrClient:
 
         series : typing.Optional[str]
 
+        type : typing.Optional[str]
+
         reason : typing.Optional[str]
 
         notes : typing.Optional[str]
+
+        reference_base_override : typing.Optional[str]
+
+        subrogation : typing.Optional[bool]
+
+        state_benefit_amount : typing.Optional[str]
+
+        prior_linked_cert_id : typing.Optional[str]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1001,10 +1047,129 @@ class HrClient:
             from_date=from_date,
             to_date=to_date,
             series=series,
+            type=type,
             reason=reason,
             notes=notes,
+            reference_base_override=reference_base_override,
+            subrogation=subrogation,
+            state_benefit_amount=state_benefit_amount,
+            prior_linked_cert_id=prior_linked_cert_id,
             request_options=request_options,
         )
+        return _response.data
+
+    def incapacity_certificates_update(
+        self,
+        *,
+        id: str,
+        series: typing.Optional[str] = OMIT,
+        number: typing.Optional[str] = OMIT,
+        from_date: typing.Optional[dt.date] = OMIT,
+        to_date: typing.Optional[dt.date] = OMIT,
+        type: typing.Optional[str] = OMIT,
+        reason: typing.Optional[str] = OMIT,
+        notes: typing.Optional[str] = OMIT,
+        reference_base_override: typing.Optional[str] = OMIT,
+        subrogation: typing.Optional[bool] = OMIT,
+        state_benefit_amount: typing.Optional[str] = OMIT,
+        prior_linked_cert_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> IncapacityCertificatesUpdateHrResponse:
+        """
+        Updates an existing incapacity certificate (for example to set its `type` from `hr/incapacity-certificates/types` or adjust its dates). Answers 404 when not found and 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
+
+        Parameters
+        ----------
+        id : str
+
+        series : typing.Optional[str]
+
+        number : typing.Optional[str]
+
+        from_date : typing.Optional[dt.date]
+
+        to_date : typing.Optional[dt.date]
+
+        type : typing.Optional[str]
+
+        reason : typing.Optional[str]
+
+        notes : typing.Optional[str]
+
+        reference_base_override : typing.Optional[str]
+
+        subrogation : typing.Optional[bool]
+
+        state_benefit_amount : typing.Optional[str]
+
+        prior_linked_cert_id : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        IncapacityCertificatesUpdateHrResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.hr.incapacity_certificates_update(
+            id="id",
+        )
+        """
+        _response = self._raw_client.incapacity_certificates_update(
+            id=id,
+            series=series,
+            number=number,
+            from_date=from_date,
+            to_date=to_date,
+            type=type,
+            reason=reason,
+            notes=notes,
+            reference_base_override=reference_base_override,
+            subrogation=subrogation,
+            state_benefit_amount=state_benefit_amount,
+            prior_linked_cert_id=prior_linked_cert_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def incapacity_certificates_delete(
+        self, *, id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> IncapacityCertificatesDeleteHrResponse:
+        """
+        Deletes an incapacity certificate.
+
+        Parameters
+        ----------
+        id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        IncapacityCertificatesDeleteHrResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.hr.incapacity_certificates_delete(
+            id="id",
+        )
+        """
+        _response = self._raw_client.incapacity_certificates_delete(id=id, request_options=request_options)
         return _response.data
 
     def incapacity_certificates_list(
@@ -1018,7 +1183,7 @@ class HrClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> IncapacityCertificatesListHrResponse:
         """
-        Lists incapacity certificates; filterable by `employeeId` and `number`, sortable by `fromDate` and `number`.
+        Lists incapacity certificates; filterable by `employeeId`, `number` and `type`, sortable by `fromDate` and `number`.
 
         Parameters
         ----------
@@ -2829,6 +2994,42 @@ class AsyncHrClient:
         )
         return _response.data
 
+    async def incapacity_certificates_types(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> IncapacityCertificatesTypesHrResponse:
+        """
+        Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        IncapacityCertificatesTypesHrResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.hr.incapacity_certificates_types()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.incapacity_certificates_types(request_options=request_options)
+        return _response.data
+
     async def incapacity_certificates_create(
         self,
         *,
@@ -2837,12 +3038,17 @@ class AsyncHrClient:
         from_date: dt.date,
         to_date: dt.date,
         series: typing.Optional[str] = OMIT,
+        type: typing.Optional[str] = OMIT,
         reason: typing.Optional[str] = OMIT,
         notes: typing.Optional[str] = OMIT,
+        reference_base_override: typing.Optional[str] = OMIT,
+        subrogation: typing.Optional[bool] = OMIT,
+        state_benefit_amount: typing.Optional[str] = OMIT,
+        prior_linked_cert_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> IncapacityCertificatesCreateHrResponse:
         """
-        Records a sick-leave certificate of an employee. Answers 422 when `toDate` is before `fromDate`. `payroll/runs/create` warns when a certificate covers working days of a month that has no timesheet.
+        Records a typed incapacity or absence certificate of an employee. Pass `type` from `hr/incapacity-certificates/types` so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; `reason` is an optional human-readable note. Answers 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
 
         Parameters
         ----------
@@ -2856,9 +3062,19 @@ class AsyncHrClient:
 
         series : typing.Optional[str]
 
+        type : typing.Optional[str]
+
         reason : typing.Optional[str]
 
         notes : typing.Optional[str]
+
+        reference_base_override : typing.Optional[str]
+
+        subrogation : typing.Optional[bool]
+
+        state_benefit_amount : typing.Optional[str]
+
+        prior_linked_cert_id : typing.Optional[str]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2901,10 +3117,145 @@ class AsyncHrClient:
             from_date=from_date,
             to_date=to_date,
             series=series,
+            type=type,
             reason=reason,
             notes=notes,
+            reference_base_override=reference_base_override,
+            subrogation=subrogation,
+            state_benefit_amount=state_benefit_amount,
+            prior_linked_cert_id=prior_linked_cert_id,
             request_options=request_options,
         )
+        return _response.data
+
+    async def incapacity_certificates_update(
+        self,
+        *,
+        id: str,
+        series: typing.Optional[str] = OMIT,
+        number: typing.Optional[str] = OMIT,
+        from_date: typing.Optional[dt.date] = OMIT,
+        to_date: typing.Optional[dt.date] = OMIT,
+        type: typing.Optional[str] = OMIT,
+        reason: typing.Optional[str] = OMIT,
+        notes: typing.Optional[str] = OMIT,
+        reference_base_override: typing.Optional[str] = OMIT,
+        subrogation: typing.Optional[bool] = OMIT,
+        state_benefit_amount: typing.Optional[str] = OMIT,
+        prior_linked_cert_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> IncapacityCertificatesUpdateHrResponse:
+        """
+        Updates an existing incapacity certificate (for example to set its `type` from `hr/incapacity-certificates/types` or adjust its dates). Answers 404 when not found and 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
+
+        Parameters
+        ----------
+        id : str
+
+        series : typing.Optional[str]
+
+        number : typing.Optional[str]
+
+        from_date : typing.Optional[dt.date]
+
+        to_date : typing.Optional[dt.date]
+
+        type : typing.Optional[str]
+
+        reason : typing.Optional[str]
+
+        notes : typing.Optional[str]
+
+        reference_base_override : typing.Optional[str]
+
+        subrogation : typing.Optional[bool]
+
+        state_benefit_amount : typing.Optional[str]
+
+        prior_linked_cert_id : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        IncapacityCertificatesUpdateHrResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.hr.incapacity_certificates_update(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.incapacity_certificates_update(
+            id=id,
+            series=series,
+            number=number,
+            from_date=from_date,
+            to_date=to_date,
+            type=type,
+            reason=reason,
+            notes=notes,
+            reference_base_override=reference_base_override,
+            subrogation=subrogation,
+            state_benefit_amount=state_benefit_amount,
+            prior_linked_cert_id=prior_linked_cert_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def incapacity_certificates_delete(
+        self, *, id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> IncapacityCertificatesDeleteHrResponse:
+        """
+        Deletes an incapacity certificate.
+
+        Parameters
+        ----------
+        id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        IncapacityCertificatesDeleteHrResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.hr.incapacity_certificates_delete(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.incapacity_certificates_delete(id=id, request_options=request_options)
         return _response.data
 
     async def incapacity_certificates_list(
@@ -2918,7 +3269,7 @@ class AsyncHrClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> IncapacityCertificatesListHrResponse:
         """
-        Lists incapacity certificates; filterable by `employeeId` and `number`, sortable by `fromDate` and `number`.
+        Lists incapacity certificates; filterable by `employeeId`, `number` and `type`, sortable by `fromDate` and `number`.
 
         Parameters
         ----------

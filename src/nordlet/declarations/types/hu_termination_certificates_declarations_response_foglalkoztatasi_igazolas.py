@@ -36,7 +36,7 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas(Unive
         str, FieldMetadata(alias="priorFourQuartersTotalBase"), pydantic.Field(alias="priorFourQuartersTotalBase")
     ]
     prior_four_quarters_insured_months: typing_extensions.Annotated[
-        int,
+        float,
         FieldMetadata(alias="priorFourQuartersInsuredMonths"),
         pydantic.Field(alias="priorFourQuartersInsuredMonths"),
     ]
