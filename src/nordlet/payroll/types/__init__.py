@@ -84,6 +84,17 @@ if typing.TYPE_CHECKING:
     )
     from .runs_list_payroll_response_rows_item_frequency import RunsListPayrollResponseRowsItemFrequency
     from .runs_list_payroll_response_rows_item_status import RunsListPayrollResponseRowsItemStatus
+    from .runs_payslip_pdf_payroll_request_locale import RunsPayslipPdfPayrollRequestLocale
+    from .runs_payslip_pdf_payroll_response import RunsPayslipPdfPayrollResponse
+    from .runs_payslip_pdf_payroll_response_content_type import RunsPayslipPdfPayrollResponseContentType
+    from .runs_payslip_pdf_payroll_response_pages_item import RunsPayslipPdfPayrollResponsePagesItem
+    from .runs_payslip_pdf_payroll_response_pages_item_period_breakdowns_item import (
+        RunsPayslipPdfPayrollResponsePagesItemPeriodBreakdownsItem,
+    )
+    from .runs_payslip_pdf_payroll_response_pages_item_period_breakdowns_item_items_item import (
+        RunsPayslipPdfPayrollResponsePagesItemPeriodBreakdownsItemItemsItem,
+    )
+    from .runs_payslip_pdf_payroll_response_status import RunsPayslipPdfPayrollResponseStatus
     from .runs_reverse_payroll_response import RunsReversePayrollResponse
     from .runs_reverse_payroll_response_component_totals_item import RunsReversePayrollResponseComponentTotalsItem
     from .runs_reverse_payroll_response_component_totals_item_kind import (
@@ -168,6 +179,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RunsListPayrollResponseRowsItemComponentTotalsItemKind": ".runs_list_payroll_response_rows_item_component_totals_item_kind",
     "RunsListPayrollResponseRowsItemFrequency": ".runs_list_payroll_response_rows_item_frequency",
     "RunsListPayrollResponseRowsItemStatus": ".runs_list_payroll_response_rows_item_status",
+    "RunsPayslipPdfPayrollRequestLocale": ".runs_payslip_pdf_payroll_request_locale",
+    "RunsPayslipPdfPayrollResponse": ".runs_payslip_pdf_payroll_response",
+    "RunsPayslipPdfPayrollResponseContentType": ".runs_payslip_pdf_payroll_response_content_type",
+    "RunsPayslipPdfPayrollResponsePagesItem": ".runs_payslip_pdf_payroll_response_pages_item",
+    "RunsPayslipPdfPayrollResponsePagesItemPeriodBreakdownsItem": ".runs_payslip_pdf_payroll_response_pages_item_period_breakdowns_item",
+    "RunsPayslipPdfPayrollResponsePagesItemPeriodBreakdownsItemItemsItem": ".runs_payslip_pdf_payroll_response_pages_item_period_breakdowns_item_items_item",
+    "RunsPayslipPdfPayrollResponseStatus": ".runs_payslip_pdf_payroll_response_status",
     "RunsReversePayrollResponse": ".runs_reverse_payroll_response",
     "RunsReversePayrollResponseComponentTotalsItem": ".runs_reverse_payroll_response_component_totals_item",
     "RunsReversePayrollResponseComponentTotalsItemKind": ".runs_reverse_payroll_response_component_totals_item_kind",
@@ -268,6 +286,13 @@ __all__ = [
     "RunsListPayrollResponseRowsItemComponentTotalsItemKind",
     "RunsListPayrollResponseRowsItemFrequency",
     "RunsListPayrollResponseRowsItemStatus",
+    "RunsPayslipPdfPayrollRequestLocale",
+    "RunsPayslipPdfPayrollResponse",
+    "RunsPayslipPdfPayrollResponseContentType",
+    "RunsPayslipPdfPayrollResponsePagesItem",
+    "RunsPayslipPdfPayrollResponsePagesItemPeriodBreakdownsItem",
+    "RunsPayslipPdfPayrollResponsePagesItemPeriodBreakdownsItemItemsItem",
+    "RunsPayslipPdfPayrollResponseStatus",
     "RunsReversePayrollResponse",
     "RunsReversePayrollResponseComponentTotalsItem",
     "RunsReversePayrollResponseComponentTotalsItemKind",

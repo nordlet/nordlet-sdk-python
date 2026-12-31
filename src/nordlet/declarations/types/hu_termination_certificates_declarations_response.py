@@ -22,6 +22,9 @@ from .hu_termination_certificates_declarations_response_nav_adatlap import (
 from .hu_termination_certificates_declarations_response_szabadsag_elszamolas import (
     HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolas,
 )
+from .hu_termination_certificates_declarations_response_tartasi_kotelezettseg_adatlap import (
+    HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap,
+)
 from .hu_termination_certificates_declarations_response_termination_type import (
     HuTerminationCertificatesDeclarationsResponseTerminationType,
 )
@@ -65,6 +68,11 @@ class HuTerminationCertificatesDeclarationsResponse(UniversalBaseModel):
         HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas,
         FieldMetadata(alias="letiltasiIgazolas"),
         pydantic.Field(alias="letiltasiIgazolas"),
+    ]
+    tartasi_kotelezettseg_adatlap: typing_extensions.Annotated[
+        HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap,
+        FieldMetadata(alias="tartasiKotelezettsegAdatlap"),
+        pydantic.Field(alias="tartasiKotelezettsegAdatlap"),
     ]
     html: typing.Optional[str] = None
     warnings: typing.List[str]

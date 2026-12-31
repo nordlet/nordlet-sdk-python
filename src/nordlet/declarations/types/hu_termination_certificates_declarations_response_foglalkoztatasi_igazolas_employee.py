@@ -11,8 +11,17 @@ from ...core.serialization import FieldMetadata
 
 class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee(UniversalBaseModel):
     name: str
+    birth_name: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="birthName"), pydantic.Field(alias="birthName")
+    ] = None
+    birth_place: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="birthPlace"), pydantic.Field(alias="birthPlace")
+    ] = None
     birth_date: typing_extensions.Annotated[
         typing.Optional[dt.date], FieldMetadata(alias="birthDate"), pydantic.Field(alias="birthDate")
+    ] = None
+    mother_name: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="motherName"), pydantic.Field(alias="motherName")
     ] = None
     tax_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="taxId"), pydantic.Field(alias="taxId")

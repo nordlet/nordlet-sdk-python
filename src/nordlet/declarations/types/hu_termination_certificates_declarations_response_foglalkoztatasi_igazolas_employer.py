@@ -6,6 +6,9 @@ import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
+from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employer_predecessor import (
+    HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor,
+)
 
 
 class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer(UniversalBaseModel):
@@ -13,7 +16,13 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploy
     tax_number: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="taxNumber"), pydantic.Field(alias="taxNumber")
     ] = None
+    teaor_code: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="teaorCode"), pydantic.Field(alias="teaorCode")
+    ] = None
     address: typing.Optional[str] = None
+    predecessor: typing.Optional[
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

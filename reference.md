@@ -29344,7 +29344,7 @@ client.declarations.hu_termination_calculate(
 <dl>
 <dd>
 
-Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+Builds the complete Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs, incapacity records, and leave balances, with optional pre-issuance overrides for non-payroll data: (1) complete numbered Foglalkoztatási igazolás (Flt. 36/A. § (2) points 1-14 including employer TEÁOR code, natural personal details, prior 4 calendar quarters TB base and fractional insured months, termination wage, absence fee, other entitlements, severance, paternity/parental leave, TB payer site declaration, and explicit >30-day unpaid leave declaration), (2) NAV Adatlap (Szja tv. 46. § (5)), (3) Szabadság elszámolás (Mt. 115-125. §), (4) period-separated Járulékigazolás (Tbj.), (5) Tartozás- és letiltási igazolás (Vht. 78. §), and (6) separate Adatlap a bírósági végzéssel meghatározott tartási kötelezettségekről (Vht. 78. §). Pass `includeHtml: true` to receive a print-ready UTF-8 HTML document.
 </dd>
 </dl>
 </dd>
@@ -29417,6 +29417,70 @@ client.declarations.hu_termination_certificates(
 <dl>
 <dd>
 
+**salary_changes:** `typing.Optional[typing.List[HuTerminationCertificatesDeclarationsRequestSalaryChangesItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**employer_teaor_code:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**predecessor_employer:** `typing.Optional[HuTerminationCertificatesDeclarationsRequestPredecessorEmployer]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**employee_details:** `typing.Optional[HuTerminationCertificatesDeclarationsRequestEmployeeDetails]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**termination_wage:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**absence_fee:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**other_entitlements:** `typing.Optional[typing.List[HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**severance_amount:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **children_under16:** `typing.Optional[int]` 
     
 </dd>
@@ -29441,7 +29505,39 @@ client.declarations.hu_termination_certificates(
 <dl>
 <dd>
 
+**prior_employer_paternity_leave_days:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **parental_leave_days:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prior_employer_parental_leave_days:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tb_payer_site:** `typing.Optional[bool]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tb_payer_benefits:** `typing.Optional[typing.List[HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem]]` 
     
 </dd>
 </dl>
@@ -29457,7 +29553,23 @@ client.declarations.hu_termination_certificates(
 <dl>
 <dd>
 
+**unpaid_leave_periods_over30days:** `typing.Optional[typing.List[HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **garnishments:** `typing.Optional[typing.List[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**court_maintenance_obligations:** `typing.Optional[typing.List[HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem]]` 
     
 </dd>
 </dl>
@@ -47700,6 +47812,95 @@ client.payroll.runs_get(
 <dd>
 
 **id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payroll.<a href="src/nordlet/payroll/client.py">runs_payslip_pdf</a>(...) -> RunsPayslipPdfPayrollResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (`employeeId`) or combined into one multi-page PDF for the entire company (omit `employeeId`). Works on both `draft` (pre-approval review without posting to accounting, clearly marked as DRAFT) and `approved` runs. When a line includes multi-month `periodFrom`/`periodTo` additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in `data` plus structured `pages[].periodBreakdowns`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from nordlet import Nordlet
+from nordlet.environment import NordletEnvironment
+
+client = Nordlet(
+    token="<token>",
+    environment=NordletEnvironment.PRODUCTION,
+)
+
+client.payroll.runs_payslip_pdf(
+    run_id="runId",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**run_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**employee_id:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**locale:** `typing.Optional[RunsPayslipPdfPayrollRequestLocale]` 
     
 </dd>
 </dl>

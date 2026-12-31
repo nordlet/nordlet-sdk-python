@@ -10,6 +10,12 @@ from ...core.serialization import FieldMetadata
 
 class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary(UniversalBaseModel):
     tax_year: typing_extensions.Annotated[int, FieldMetadata(alias="taxYear"), pydantic.Field(alias="taxYear")]
+    insurance_period_start: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="insurancePeriodStart"), pydantic.Field(alias="insurancePeriodStart")
+    ] = None
+    insurance_period_end: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="insurancePeriodEnd"), pydantic.Field(alias="insurancePeriodEnd")
+    ] = None
     gross_income: typing_extensions.Annotated[
         str, FieldMetadata(alias="grossIncome"), pydantic.Field(alias="grossIncome")
     ]
@@ -20,6 +26,12 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSum
         str, FieldMetadata(alias="contributionBase"), pydantic.Field(alias="contributionBase")
     ]
     withheld_tb: typing_extensions.Annotated[str, FieldMetadata(alias="withheldTb"), pydantic.Field(alias="withheldTb")]
+    other_period_contribution_base: typing_extensions.Annotated[
+        str, FieldMetadata(alias="otherPeriodContributionBase"), pydantic.Field(alias="otherPeriodContributionBase")
+    ]
+    other_period_withheld_tb: typing_extensions.Annotated[
+        str, FieldMetadata(alias="otherPeriodWithheldTb"), pydantic.Field(alias="otherPeriodWithheldTb")
+    ]
     family_contribution_relief: typing_extensions.Annotated[
         str, FieldMetadata(alias="familyContributionRelief"), pydantic.Field(alias="familyContributionRelief")
     ]

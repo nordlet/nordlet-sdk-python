@@ -148,11 +148,32 @@ from .types.hu_termination_calculate_declarations_request_termination_type impor
     HuTerminationCalculateDeclarationsRequestTerminationType,
 )
 from .types.hu_termination_calculate_declarations_response import HuTerminationCalculateDeclarationsResponse
+from .types.hu_termination_certificates_declarations_request_court_maintenance_obligations_item import (
+    HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem,
+)
+from .types.hu_termination_certificates_declarations_request_employee_details import (
+    HuTerminationCertificatesDeclarationsRequestEmployeeDetails,
+)
 from .types.hu_termination_certificates_declarations_request_garnishments_item import (
     HuTerminationCertificatesDeclarationsRequestGarnishmentsItem,
 )
+from .types.hu_termination_certificates_declarations_request_other_entitlements_item import (
+    HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem,
+)
+from .types.hu_termination_certificates_declarations_request_predecessor_employer import (
+    HuTerminationCertificatesDeclarationsRequestPredecessorEmployer,
+)
+from .types.hu_termination_certificates_declarations_request_salary_changes_item import (
+    HuTerminationCertificatesDeclarationsRequestSalaryChangesItem,
+)
+from .types.hu_termination_certificates_declarations_request_tb_payer_benefits_item import (
+    HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem,
+)
 from .types.hu_termination_certificates_declarations_request_termination_type import (
     HuTerminationCertificatesDeclarationsRequestTerminationType,
+)
+from .types.hu_termination_certificates_declarations_request_unpaid_leave_periods_over30days_item import (
+    HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem,
 )
 from .types.hu_termination_certificates_declarations_response import HuTerminationCertificatesDeclarationsResponse
 from .types.ie_b1generate_declarations_response import IeB1GenerateDeclarationsResponse
@@ -12565,19 +12586,43 @@ class RawDeclarationsClient:
         termination_date: typing.Optional[dt.date] = OMIT,
         termination_type: typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType] = OMIT,
         tax_year: typing.Optional[int] = OMIT,
+        salary_changes: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestSalaryChangesItem]
+        ] = OMIT,
+        employer_teaor_code: typing.Optional[str] = OMIT,
+        predecessor_employer: typing.Optional[HuTerminationCertificatesDeclarationsRequestPredecessorEmployer] = OMIT,
+        employee_details: typing.Optional[HuTerminationCertificatesDeclarationsRequestEmployeeDetails] = OMIT,
+        termination_wage: typing.Optional[str] = OMIT,
+        absence_fee: typing.Optional[str] = OMIT,
+        other_entitlements: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem]
+        ] = OMIT,
+        severance_amount: typing.Optional[str] = OMIT,
         children_under16: typing.Optional[int] = OMIT,
         disabled_children: typing.Optional[int] = OMIT,
         paternity_leave_days: typing.Optional[int] = OMIT,
+        prior_employer_paternity_leave_days: typing.Optional[int] = OMIT,
         parental_leave_days: typing.Optional[int] = OMIT,
+        prior_employer_parental_leave_days: typing.Optional[int] = OMIT,
+        tb_payer_site: typing.Optional[bool] = OMIT,
+        tb_payer_benefits: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem]
+        ] = OMIT,
         unpaid_leave_over30days: typing.Optional[int] = OMIT,
+        unpaid_leave_periods_over30days: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem]
+        ] = OMIT,
         garnishments: typing.Optional[
             typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]
+        ] = OMIT,
+        court_maintenance_obligations: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem]
         ] = OMIT,
         include_html: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[HuTerminationCertificatesDeclarationsResponse]:
         """
-        Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+        Builds the complete Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs, incapacity records, and leave balances, with optional pre-issuance overrides for non-payroll data: (1) complete numbered Foglalkoztatási igazolás (Flt. 36/A. § (2) points 1-14 including employer TEÁOR code, natural personal details, prior 4 calendar quarters TB base and fractional insured months, termination wage, absence fee, other entitlements, severance, paternity/parental leave, TB payer site declaration, and explicit >30-day unpaid leave declaration), (2) NAV Adatlap (Szja tv. 46. § (5)), (3) Szabadság elszámolás (Mt. 115-125. §), (4) period-separated Járulékigazolás (Tbj.), (5) Tartozás- és letiltási igazolás (Vht. 78. §), and (6) separate Adatlap a bírósági végzéssel meghatározott tartási kötelezettségekről (Vht. 78. §). Pass `includeHtml: true` to receive a print-ready UTF-8 HTML document.
 
         Parameters
         ----------
@@ -12589,17 +12634,45 @@ class RawDeclarationsClient:
 
         tax_year : typing.Optional[int]
 
+        salary_changes : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestSalaryChangesItem]]
+
+        employer_teaor_code : typing.Optional[str]
+
+        predecessor_employer : typing.Optional[HuTerminationCertificatesDeclarationsRequestPredecessorEmployer]
+
+        employee_details : typing.Optional[HuTerminationCertificatesDeclarationsRequestEmployeeDetails]
+
+        termination_wage : typing.Optional[str]
+
+        absence_fee : typing.Optional[str]
+
+        other_entitlements : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem]]
+
+        severance_amount : typing.Optional[str]
+
         children_under16 : typing.Optional[int]
 
         disabled_children : typing.Optional[int]
 
         paternity_leave_days : typing.Optional[int]
 
+        prior_employer_paternity_leave_days : typing.Optional[int]
+
         parental_leave_days : typing.Optional[int]
+
+        prior_employer_parental_leave_days : typing.Optional[int]
+
+        tb_payer_site : typing.Optional[bool]
+
+        tb_payer_benefits : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem]]
 
         unpaid_leave_over30days : typing.Optional[int]
 
+        unpaid_leave_periods_over30days : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem]]
+
         garnishments : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]]
+
+        court_maintenance_obligations : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem]]
 
         include_html : typing.Optional[bool]
 
@@ -12619,14 +12692,60 @@ class RawDeclarationsClient:
                 "terminationDate": termination_date,
                 "terminationType": termination_type,
                 "taxYear": tax_year,
+                "salaryChanges": convert_and_respect_annotation_metadata(
+                    object_=salary_changes,
+                    annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestSalaryChangesItem],
+                    direction="write",
+                ),
+                "employerTeaorCode": employer_teaor_code,
+                "predecessorEmployer": convert_and_respect_annotation_metadata(
+                    object_=predecessor_employer,
+                    annotation=HuTerminationCertificatesDeclarationsRequestPredecessorEmployer,
+                    direction="write",
+                ),
+                "employeeDetails": convert_and_respect_annotation_metadata(
+                    object_=employee_details,
+                    annotation=HuTerminationCertificatesDeclarationsRequestEmployeeDetails,
+                    direction="write",
+                ),
+                "terminationWage": termination_wage,
+                "absenceFee": absence_fee,
+                "otherEntitlements": convert_and_respect_annotation_metadata(
+                    object_=other_entitlements,
+                    annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem],
+                    direction="write",
+                ),
+                "severanceAmount": severance_amount,
                 "childrenUnder16": children_under16,
                 "disabledChildren": disabled_children,
                 "paternityLeaveDays": paternity_leave_days,
+                "priorEmployerPaternityLeaveDays": prior_employer_paternity_leave_days,
                 "parentalLeaveDays": parental_leave_days,
+                "priorEmployerParentalLeaveDays": prior_employer_parental_leave_days,
+                "tbPayerSite": tb_payer_site,
+                "tbPayerBenefits": convert_and_respect_annotation_metadata(
+                    object_=tb_payer_benefits,
+                    annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem],
+                    direction="write",
+                ),
                 "unpaidLeaveOver30Days": unpaid_leave_over30days,
+                "unpaidLeavePeriodsOver30Days": convert_and_respect_annotation_metadata(
+                    object_=unpaid_leave_periods_over30days,
+                    annotation=typing.Sequence[
+                        HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem
+                    ],
+                    direction="write",
+                ),
                 "garnishments": convert_and_respect_annotation_metadata(
                     object_=garnishments,
                     annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem],
+                    direction="write",
+                ),
+                "courtMaintenanceObligations": convert_and_respect_annotation_metadata(
+                    object_=court_maintenance_obligations,
+                    annotation=typing.Sequence[
+                        HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem
+                    ],
                     direction="write",
                 ),
                 "includeHtml": include_html,
@@ -37170,19 +37289,43 @@ class AsyncRawDeclarationsClient:
         termination_date: typing.Optional[dt.date] = OMIT,
         termination_type: typing.Optional[HuTerminationCertificatesDeclarationsRequestTerminationType] = OMIT,
         tax_year: typing.Optional[int] = OMIT,
+        salary_changes: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestSalaryChangesItem]
+        ] = OMIT,
+        employer_teaor_code: typing.Optional[str] = OMIT,
+        predecessor_employer: typing.Optional[HuTerminationCertificatesDeclarationsRequestPredecessorEmployer] = OMIT,
+        employee_details: typing.Optional[HuTerminationCertificatesDeclarationsRequestEmployeeDetails] = OMIT,
+        termination_wage: typing.Optional[str] = OMIT,
+        absence_fee: typing.Optional[str] = OMIT,
+        other_entitlements: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem]
+        ] = OMIT,
+        severance_amount: typing.Optional[str] = OMIT,
         children_under16: typing.Optional[int] = OMIT,
         disabled_children: typing.Optional[int] = OMIT,
         paternity_leave_days: typing.Optional[int] = OMIT,
+        prior_employer_paternity_leave_days: typing.Optional[int] = OMIT,
         parental_leave_days: typing.Optional[int] = OMIT,
+        prior_employer_parental_leave_days: typing.Optional[int] = OMIT,
+        tb_payer_site: typing.Optional[bool] = OMIT,
+        tb_payer_benefits: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem]
+        ] = OMIT,
         unpaid_leave_over30days: typing.Optional[int] = OMIT,
+        unpaid_leave_periods_over30days: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem]
+        ] = OMIT,
         garnishments: typing.Optional[
             typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]
+        ] = OMIT,
+        court_maintenance_obligations: typing.Optional[
+            typing.Sequence[HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem]
         ] = OMIT,
         include_html: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[HuTerminationCertificatesDeclarationsResponse]:
         """
-        Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+        Builds the complete Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs, incapacity records, and leave balances, with optional pre-issuance overrides for non-payroll data: (1) complete numbered Foglalkoztatási igazolás (Flt. 36/A. § (2) points 1-14 including employer TEÁOR code, natural personal details, prior 4 calendar quarters TB base and fractional insured months, termination wage, absence fee, other entitlements, severance, paternity/parental leave, TB payer site declaration, and explicit >30-day unpaid leave declaration), (2) NAV Adatlap (Szja tv. 46. § (5)), (3) Szabadság elszámolás (Mt. 115-125. §), (4) period-separated Járulékigazolás (Tbj.), (5) Tartozás- és letiltási igazolás (Vht. 78. §), and (6) separate Adatlap a bírósági végzéssel meghatározott tartási kötelezettségekről (Vht. 78. §). Pass `includeHtml: true` to receive a print-ready UTF-8 HTML document.
 
         Parameters
         ----------
@@ -37194,17 +37337,45 @@ class AsyncRawDeclarationsClient:
 
         tax_year : typing.Optional[int]
 
+        salary_changes : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestSalaryChangesItem]]
+
+        employer_teaor_code : typing.Optional[str]
+
+        predecessor_employer : typing.Optional[HuTerminationCertificatesDeclarationsRequestPredecessorEmployer]
+
+        employee_details : typing.Optional[HuTerminationCertificatesDeclarationsRequestEmployeeDetails]
+
+        termination_wage : typing.Optional[str]
+
+        absence_fee : typing.Optional[str]
+
+        other_entitlements : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem]]
+
+        severance_amount : typing.Optional[str]
+
         children_under16 : typing.Optional[int]
 
         disabled_children : typing.Optional[int]
 
         paternity_leave_days : typing.Optional[int]
 
+        prior_employer_paternity_leave_days : typing.Optional[int]
+
         parental_leave_days : typing.Optional[int]
+
+        prior_employer_parental_leave_days : typing.Optional[int]
+
+        tb_payer_site : typing.Optional[bool]
+
+        tb_payer_benefits : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem]]
 
         unpaid_leave_over30days : typing.Optional[int]
 
+        unpaid_leave_periods_over30days : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem]]
+
         garnishments : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem]]
+
+        court_maintenance_obligations : typing.Optional[typing.Sequence[HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem]]
 
         include_html : typing.Optional[bool]
 
@@ -37224,14 +37395,60 @@ class AsyncRawDeclarationsClient:
                 "terminationDate": termination_date,
                 "terminationType": termination_type,
                 "taxYear": tax_year,
+                "salaryChanges": convert_and_respect_annotation_metadata(
+                    object_=salary_changes,
+                    annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestSalaryChangesItem],
+                    direction="write",
+                ),
+                "employerTeaorCode": employer_teaor_code,
+                "predecessorEmployer": convert_and_respect_annotation_metadata(
+                    object_=predecessor_employer,
+                    annotation=HuTerminationCertificatesDeclarationsRequestPredecessorEmployer,
+                    direction="write",
+                ),
+                "employeeDetails": convert_and_respect_annotation_metadata(
+                    object_=employee_details,
+                    annotation=HuTerminationCertificatesDeclarationsRequestEmployeeDetails,
+                    direction="write",
+                ),
+                "terminationWage": termination_wage,
+                "absenceFee": absence_fee,
+                "otherEntitlements": convert_and_respect_annotation_metadata(
+                    object_=other_entitlements,
+                    annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem],
+                    direction="write",
+                ),
+                "severanceAmount": severance_amount,
                 "childrenUnder16": children_under16,
                 "disabledChildren": disabled_children,
                 "paternityLeaveDays": paternity_leave_days,
+                "priorEmployerPaternityLeaveDays": prior_employer_paternity_leave_days,
                 "parentalLeaveDays": parental_leave_days,
+                "priorEmployerParentalLeaveDays": prior_employer_parental_leave_days,
+                "tbPayerSite": tb_payer_site,
+                "tbPayerBenefits": convert_and_respect_annotation_metadata(
+                    object_=tb_payer_benefits,
+                    annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem],
+                    direction="write",
+                ),
                 "unpaidLeaveOver30Days": unpaid_leave_over30days,
+                "unpaidLeavePeriodsOver30Days": convert_and_respect_annotation_metadata(
+                    object_=unpaid_leave_periods_over30days,
+                    annotation=typing.Sequence[
+                        HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem
+                    ],
+                    direction="write",
+                ),
                 "garnishments": convert_and_respect_annotation_metadata(
                     object_=garnishments,
                     annotation=typing.Sequence[HuTerminationCertificatesDeclarationsRequestGarnishmentsItem],
+                    direction="write",
+                ),
+                "courtMaintenanceObligations": convert_and_respect_annotation_metadata(
+                    object_=court_maintenance_obligations,
+                    annotation=typing.Sequence[
+                        HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem
+                    ],
                     direction="write",
                 ),
                 "includeHtml": include_html,

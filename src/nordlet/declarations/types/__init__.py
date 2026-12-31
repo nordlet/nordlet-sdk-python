@@ -969,11 +969,32 @@ if typing.TYPE_CHECKING:
     from .hu_termination_calculate_declarations_response_termination_type import (
         HuTerminationCalculateDeclarationsResponseTerminationType,
     )
+    from .hu_termination_certificates_declarations_request_court_maintenance_obligations_item import (
+        HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem,
+    )
+    from .hu_termination_certificates_declarations_request_employee_details import (
+        HuTerminationCertificatesDeclarationsRequestEmployeeDetails,
+    )
     from .hu_termination_certificates_declarations_request_garnishments_item import (
         HuTerminationCertificatesDeclarationsRequestGarnishmentsItem,
     )
+    from .hu_termination_certificates_declarations_request_other_entitlements_item import (
+        HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem,
+    )
+    from .hu_termination_certificates_declarations_request_predecessor_employer import (
+        HuTerminationCertificatesDeclarationsRequestPredecessorEmployer,
+    )
+    from .hu_termination_certificates_declarations_request_salary_changes_item import (
+        HuTerminationCertificatesDeclarationsRequestSalaryChangesItem,
+    )
+    from .hu_termination_certificates_declarations_request_tb_payer_benefits_item import (
+        HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem,
+    )
     from .hu_termination_certificates_declarations_request_termination_type import (
         HuTerminationCertificatesDeclarationsRequestTerminationType,
+    )
+    from .hu_termination_certificates_declarations_request_unpaid_leave_periods_over30days_item import (
+        HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem,
     )
     from .hu_termination_certificates_declarations_response import HuTerminationCertificatesDeclarationsResponse
     from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas import (
@@ -985,11 +1006,29 @@ if typing.TYPE_CHECKING:
     from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employer import (
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer,
     )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employer_predecessor import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor,
+    )
     from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employment import (
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment,
     )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employment_contract_type import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType,
+    )
     from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_prior_four_quarters_item import (
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_tb_payer_benefits_item import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_termination_remuneration import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_termination_remuneration_other_entitlements_item import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemunerationOtherEntitlementsItem,
+    )
+    from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_unpaid_leave_periods_over30days_item import (
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem,
     )
     from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_ytd_summary import (
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary,
@@ -1017,6 +1056,12 @@ if typing.TYPE_CHECKING:
     )
     from .hu_termination_certificates_declarations_response_szabadsag_elszamolas_years_item_source import (
         HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItemSource,
+    )
+    from .hu_termination_certificates_declarations_response_tartasi_kotelezettseg_adatlap import (
+        HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap,
+    )
+    from .hu_termination_certificates_declarations_response_tartasi_kotelezettseg_adatlap_items_item import (
+        HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlapItemsItem,
     )
     from .hu_termination_certificates_declarations_response_termination_type import (
         HuTerminationCertificatesDeclarationsResponseTerminationType,
@@ -1934,14 +1979,27 @@ _dynamic_imports: typing.Dict[str, str] = {
     "HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItem": ".hu_termination_calculate_declarations_response_tax_preview_components_item",
     "HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItemKind": ".hu_termination_calculate_declarations_response_tax_preview_components_item_kind",
     "HuTerminationCalculateDeclarationsResponseTerminationType": ".hu_termination_calculate_declarations_response_termination_type",
+    "HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem": ".hu_termination_certificates_declarations_request_court_maintenance_obligations_item",
+    "HuTerminationCertificatesDeclarationsRequestEmployeeDetails": ".hu_termination_certificates_declarations_request_employee_details",
     "HuTerminationCertificatesDeclarationsRequestGarnishmentsItem": ".hu_termination_certificates_declarations_request_garnishments_item",
+    "HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem": ".hu_termination_certificates_declarations_request_other_entitlements_item",
+    "HuTerminationCertificatesDeclarationsRequestPredecessorEmployer": ".hu_termination_certificates_declarations_request_predecessor_employer",
+    "HuTerminationCertificatesDeclarationsRequestSalaryChangesItem": ".hu_termination_certificates_declarations_request_salary_changes_item",
+    "HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem": ".hu_termination_certificates_declarations_request_tb_payer_benefits_item",
     "HuTerminationCertificatesDeclarationsRequestTerminationType": ".hu_termination_certificates_declarations_request_termination_type",
+    "HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem": ".hu_termination_certificates_declarations_request_unpaid_leave_periods_over30days_item",
     "HuTerminationCertificatesDeclarationsResponse": ".hu_termination_certificates_declarations_response",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employee",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employer",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employer_predecessor",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employment",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employment_contract_type",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_prior_four_quarters_item",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_tb_payer_benefits_item",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_termination_remuneration",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemunerationOtherEntitlementsItem": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_termination_remuneration_other_entitlements_item",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_unpaid_leave_periods_over30days_item",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary": ".hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_ytd_summary",
     "HuTerminationCertificatesDeclarationsResponseJarulekIgazolas": ".hu_termination_certificates_declarations_response_jarulek_igazolas",
     "HuTerminationCertificatesDeclarationsResponseJarulekIgazolasPeriodsItem": ".hu_termination_certificates_declarations_response_jarulek_igazolas_periods_item",
@@ -1951,6 +2009,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolas": ".hu_termination_certificates_declarations_response_szabadsag_elszamolas",
     "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItem": ".hu_termination_certificates_declarations_response_szabadsag_elszamolas_years_item",
     "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItemSource": ".hu_termination_certificates_declarations_response_szabadsag_elszamolas_years_item_source",
+    "HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap": ".hu_termination_certificates_declarations_response_tartasi_kotelezettseg_adatlap",
+    "HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlapItemsItem": ".hu_termination_certificates_declarations_response_tartasi_kotelezettseg_adatlap_items_item",
     "HuTerminationCertificatesDeclarationsResponseTerminationType": ".hu_termination_certificates_declarations_response_termination_type",
     "IeB1GenerateDeclarationsResponse": ".ie_b1generate_declarations_response",
     "IeB1GenerateDeclarationsResponseDirectorsItem": ".ie_b1generate_declarations_response_directors_item",
@@ -2727,14 +2787,27 @@ __all__ = [
     "HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItem",
     "HuTerminationCalculateDeclarationsResponseTaxPreviewComponentsItemKind",
     "HuTerminationCalculateDeclarationsResponseTerminationType",
+    "HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem",
+    "HuTerminationCertificatesDeclarationsRequestEmployeeDetails",
     "HuTerminationCertificatesDeclarationsRequestGarnishmentsItem",
+    "HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem",
+    "HuTerminationCertificatesDeclarationsRequestPredecessorEmployer",
+    "HuTerminationCertificatesDeclarationsRequestSalaryChangesItem",
+    "HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem",
     "HuTerminationCertificatesDeclarationsRequestTerminationType",
+    "HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem",
     "HuTerminationCertificatesDeclarationsResponse",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemunerationOtherEntitlementsItem",
+    "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem",
     "HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary",
     "HuTerminationCertificatesDeclarationsResponseJarulekIgazolas",
     "HuTerminationCertificatesDeclarationsResponseJarulekIgazolasPeriodsItem",
@@ -2744,6 +2817,8 @@ __all__ = [
     "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolas",
     "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItem",
     "HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolasYearsItemSource",
+    "HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap",
+    "HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlapItemsItem",
     "HuTerminationCertificatesDeclarationsResponseTerminationType",
     "IeB1GenerateDeclarationsResponse",
     "IeB1GenerateDeclarationsResponseDirectorsItem",

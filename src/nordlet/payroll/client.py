@@ -25,6 +25,8 @@ from .types.runs_get_payroll_response import RunsGetPayrollResponse
 from .types.runs_list_payroll_request_filter_item import RunsListPayrollRequestFilterItem
 from .types.runs_list_payroll_request_sort_item import RunsListPayrollRequestSortItem
 from .types.runs_list_payroll_response import RunsListPayrollResponse
+from .types.runs_payslip_pdf_payroll_request_locale import RunsPayslipPdfPayrollRequestLocale
+from .types.runs_payslip_pdf_payroll_response import RunsPayslipPdfPayrollResponse
 from .types.runs_reverse_payroll_response import RunsReversePayrollResponse
 from .types.schedules_create_payroll_response import SchedulesCreatePayrollResponse
 from .types.schedules_list_payroll_response import SchedulesListPayrollResponse
@@ -411,6 +413,49 @@ class PayrollClient:
         )
         """
         _response = self._raw_client.runs_get(id=id, request_options=request_options)
+        return _response.data
+
+    def runs_payslip_pdf(
+        self,
+        *,
+        run_id: str,
+        employee_id: typing.Optional[str] = OMIT,
+        locale: typing.Optional[RunsPayslipPdfPayrollRequestLocale] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> RunsPayslipPdfPayrollResponse:
+        """
+        Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (`employeeId`) or combined into one multi-page PDF for the entire company (omit `employeeId`). Works on both `draft` (pre-approval review without posting to accounting, clearly marked as DRAFT) and `approved` runs. When a line includes multi-month `periodFrom`/`periodTo` additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in `data` plus structured `pages[].periodBreakdowns`.
+
+        Parameters
+        ----------
+        run_id : str
+
+        employee_id : typing.Optional[str]
+
+        locale : typing.Optional[RunsPayslipPdfPayrollRequestLocale]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        RunsPayslipPdfPayrollResponse
+            Default Response
+
+        Examples
+        --------
+        from nordlet import Nordlet
+
+        client = Nordlet(
+            token="YOUR_TOKEN",
+        )
+        client.payroll.runs_payslip_pdf(
+            run_id="runId",
+        )
+        """
+        _response = self._raw_client.runs_payslip_pdf(
+            run_id=run_id, employee_id=employee_id, locale=locale, request_options=request_options
+        )
         return _response.data
 
     def runs_list(
@@ -1237,6 +1282,57 @@ class AsyncPayrollClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.runs_get(id=id, request_options=request_options)
+        return _response.data
+
+    async def runs_payslip_pdf(
+        self,
+        *,
+        run_id: str,
+        employee_id: typing.Optional[str] = OMIT,
+        locale: typing.Optional[RunsPayslipPdfPayrollRequestLocale] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> RunsPayslipPdfPayrollResponse:
+        """
+        Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (`employeeId`) or combined into one multi-page PDF for the entire company (omit `employeeId`). Works on both `draft` (pre-approval review without posting to accounting, clearly marked as DRAFT) and `approved` runs. When a line includes multi-month `periodFrom`/`periodTo` additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in `data` plus structured `pages[].periodBreakdowns`.
+
+        Parameters
+        ----------
+        run_id : str
+
+        employee_id : typing.Optional[str]
+
+        locale : typing.Optional[RunsPayslipPdfPayrollRequestLocale]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        RunsPayslipPdfPayrollResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from nordlet import AsyncNordlet
+
+        client = AsyncNordlet(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.payroll.runs_payslip_pdf(
+                run_id="runId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.runs_payslip_pdf(
+            run_id=run_id, employee_id=employee_id, locale=locale, request_options=request_options
+        )
         return _response.data
 
     async def runs_list(

@@ -7,12 +7,23 @@ import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
+from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_employment_contract_type import (
+    HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType,
+)
 
 
 class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment(UniversalBaseModel):
     contract_no: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="contractNo"), pydantic.Field(alias="contractNo")
     ] = None
+    contract_type: typing_extensions.Annotated[
+        typing.Optional[HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType],
+        FieldMetadata(alias="contractType"),
+        pydantic.Field(alias="contractType"),
+    ] = None
+    employment_type_label: typing_extensions.Annotated[
+        str, FieldMetadata(alias="employmentTypeLabel"), pydantic.Field(alias="employmentTypeLabel")
+    ]
     employment_code: typing_extensions.Annotated[
         str, FieldMetadata(alias="employmentCode"), pydantic.Field(alias="employmentCode")
     ]

@@ -18,6 +18,15 @@ from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas
 from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_prior_four_quarters_item import (
     HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem,
 )
+from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_tb_payer_benefits_item import (
+    HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem,
+)
+from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_termination_remuneration import (
+    HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration,
+)
+from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_unpaid_leave_periods_over30days_item import (
+    HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem,
+)
 from .hu_termination_certificates_declarations_response_foglalkoztatasi_igazolas_ytd_summary import (
     HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary,
 )
@@ -27,6 +36,9 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas(Unive
     employer: HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer
     employee: HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee
     employment: HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment
+    prior_four_quarters_start: typing_extensions.Annotated[
+        str, FieldMetadata(alias="priorFourQuartersStart"), pydantic.Field(alias="priorFourQuartersStart")
+    ]
     prior_four_quarters: typing_extensions.Annotated[
         typing.List[HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem],
         FieldMetadata(alias="priorFourQuarters"),
@@ -40,14 +52,50 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas(Unive
         FieldMetadata(alias="priorFourQuartersInsuredMonths"),
         pydantic.Field(alias="priorFourQuartersInsuredMonths"),
     ]
+    termination_remuneration: typing_extensions.Annotated[
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration,
+        FieldMetadata(alias="terminationRemuneration"),
+        pydantic.Field(alias="terminationRemuneration"),
+    ]
     paternity_leave_days: typing_extensions.Annotated[
         int, FieldMetadata(alias="paternityLeaveDays"), pydantic.Field(alias="paternityLeaveDays")
+    ]
+    prior_employer_paternity_leave_days: typing_extensions.Annotated[
+        int,
+        FieldMetadata(alias="priorEmployerPaternityLeaveDays"),
+        pydantic.Field(alias="priorEmployerPaternityLeaveDays"),
     ]
     parental_leave_days: typing_extensions.Annotated[
         int, FieldMetadata(alias="parentalLeaveDays"), pydantic.Field(alias="parentalLeaveDays")
     ]
+    prior_employer_parental_leave_days: typing_extensions.Annotated[
+        int,
+        FieldMetadata(alias="priorEmployerParentalLeaveDays"),
+        pydantic.Field(alias="priorEmployerParentalLeaveDays"),
+    ]
+    tb_payer_site: typing_extensions.Annotated[
+        bool, FieldMetadata(alias="tbPayerSite"), pydantic.Field(alias="tbPayerSite")
+    ]
+    tb_payer_benefits: typing_extensions.Annotated[
+        typing.List[HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem],
+        FieldMetadata(alias="tbPayerBenefits"),
+        pydantic.Field(alias="tbPayerBenefits"),
+    ]
+    tb_payer_declaration: typing_extensions.Annotated[
+        str, FieldMetadata(alias="tbPayerDeclaration"), pydantic.Field(alias="tbPayerDeclaration")
+    ]
     unpaid_leave_over30days: typing_extensions.Annotated[
         int, FieldMetadata(alias="unpaidLeaveOver30Days"), pydantic.Field(alias="unpaidLeaveOver30Days")
+    ]
+    unpaid_leave_periods_over30days: typing_extensions.Annotated[
+        typing.List[
+            HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem
+        ],
+        FieldMetadata(alias="unpaidLeavePeriodsOver30Days"),
+        pydantic.Field(alias="unpaidLeavePeriodsOver30Days"),
+    ]
+    unpaid_leave_over30declaration: typing_extensions.Annotated[
+        str, FieldMetadata(alias="unpaidLeaveOver30Declaration"), pydantic.Field(alias="unpaidLeaveOver30Declaration")
     ]
     ytd_summary: typing_extensions.Annotated[
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary,
